@@ -844,6 +844,34 @@ add_action('pre_get_posts', function ($query) {
 	});
 });
 
+/**
+ * Pagination au même format que the_posts_pagination(),
+ * pour n'importe quelle WP_Query.
+ */
+function td_pagination(WP_Query $query, $paged = 1)
+{
+	if ($query->max_num_pages < 2) {
+		return;
+	}
+
+	$links = paginate_links([
+		'total'     => $query->max_num_pages,
+		'current'   => max(1, (int) $paged),
+		'mid_size'  => 1,
+		'prev_text' => __('Précédent', 'travel-dams'),
+		'next_text' => __('Suivant', 'travel-dams'),
+	]);
+
+	if (! $links) {
+		return;
+	}
+
+	printf(
+		'<nav class="navigation pagination" aria-label="%1$s"><h2 class="screen-reader-text">%1$s</h2><div class="nav-links">%2$s</div></nav>',
+		esc_attr(pll__('Pagination des articles')),
+		$links
+	);
+}
 
 /**
  * debug
