@@ -568,6 +568,10 @@ require get_template_directory() . '/inc/carbon-fields.php';
 /** COMMENTS */
 require get_template_directory() . '/inc/comments.php';
 
+/** guides filter */
+require get_template_directory() . '/inc/guides-filters.php';
+
+
 /** Modify query carnets de voyages by trip date */
 require get_template_directory() . '/inc/query-modifications.php';
 

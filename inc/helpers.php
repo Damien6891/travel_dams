@@ -395,3 +395,62 @@ function td_get_destinations_page()
 
     return get_permalink($page_id);
 }
+
+/**
+ * URL de la page « Tous les guides ».
+ * $lang : 'fr', 'en' ou null (langue affichée).
+ */
+function td_get_guides_page_url($lang = null)
+{
+    $ids = get_posts([
+        'post_type'      => 'page',
+        'post_status'    => 'publish',
+        'meta_key'       => '_wp_page_template',
+        'meta_value'     => 'page-guides.php', // chemin du modèle depuis la racine du thème
+        'posts_per_page' => 1,
+        'fields'         => 'ids',
+        'lang'           => 'fr', // on part toujours de la page FR
+    ]);
+
+    if (! $ids) {
+        return '';
+    }
+
+    $id = $ids[0];
+
+    if (function_exists('pll_get_post')) {
+        $lang       = $lang ?: pll_current_language();
+        $translated = pll_get_post($id, $lang);
+        if ($translated) {
+            $id = $translated;
+        }
+    }
+
+    return get_permalink($id);
+}
+
+
+
+/**
+ * IDs des deux catégories de guides, dans la langue affichée.
+ */
+function td_get_guides_category_ids()
+{
+    $ids = get_terms([
+        'taxonomy'   => 'category',
+        'slug'       => [TD_SLUG_GUIDES, TD_SLUG_DESTINATIONS_GUIDES],
+        'hide_empty' => false,
+        'fields'     => 'ids',
+        'lang'       => 'fr', // les slugs sont ceux des catégories FR
+    ]);
+
+    if (is_wp_error($ids) || ! $ids) {
+        return [];
+    }
+
+    if (function_exists('pll_get_term')) {
+        $ids = array_map('pll_get_term', $ids); // traduction dans la langue courante
+    }
+
+    return array_values(array_filter($ids));
+}

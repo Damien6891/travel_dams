@@ -284,3 +284,37 @@
     }
   }
 }
+
+.filter-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: m.spacer(3);
+
+  &__title {
+    text-transform: uppercase;
+    font-family: v.$font-family-label;
+    font-size: v.$font-size-label-s;
+    flex-basis: 60px;
+  }
+
+  &__pill {
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: v.$color-white;
+    border: 1px solid v.$color-border-light;
+    font-size: v.$font-size-sm;
+
+    &.is-current {
+      background: v.$color-primary;
+      color: v.$color-white;
+      font-weight: v.$font-weight-bold;
+    }
+  }
+
+  &__count {
+    color: v.$color-text-muted;
+    margin-left: 4px;
+  }
+}
