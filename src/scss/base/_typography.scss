@@ -99,4 +99,8 @@ blockquote {
   &--muted {
     color: $color-text-muted;
   }
+
+  &--secondary {
+    color: $color-secondary;
+  }
 }

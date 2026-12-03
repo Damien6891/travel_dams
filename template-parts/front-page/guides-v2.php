@@ -17,10 +17,14 @@ $guides = travel_dams_get_homepage_guides();
         <div class="guides-section__panel">
 
             <div class="section-header">
-                <h2 class="section-title"><?php esc_html_e('Guides pour préparer son voyage', 'travel-dams'); ?></h2>
-                <p class="section-header__lead">
-                    <?php esc_html_e("Itinéraires, budget, hébergement : ce que j'aurais aimé savoir avant de partir, tiré de mes propres voyages.", 'travel-dams'); ?>
-                </p>
+                <div>
+                    <span class="eyebrow eyebrow--secondary"><?= __('Itinéraires testés') ?></span>
+                    <h2 class="section-title"><?php esc_html_e('Guides pour préparer son voyage', 'travel-dams'); ?></h2>
+                    <p class="section-header__lead">
+                        <?php esc_html_e("Itinéraires, budget, hébergement : ce que j'aurais aimé savoir avant de partir, tiré de mes propres voyages.", 'travel-dams'); ?>
+                    </p>
+                </div>
+                <a href="<?= td_get_guides_page_url() ?>" class="section-header__link"><?= __('Tous les guides', 'travel-dams') ?> →</a>
             </div>
 
             <div class=" guides-section__grid">
@@ -51,11 +55,31 @@ $guides = travel_dams_get_homepage_guides();
                                 <?php endif ?>
                             </div>
                             <h3 class="guides-section__item-title">
-                                <?= $guide->post_title ?>
+                                <?php if (carbon_get_post_meta($guide->ID, 'breadcrumb_title')) {
+                                    echo carbon_get_post_meta($guide->ID, 'breadcrumb_title');
+                                } else {
+                                    echo $guide->post_title;
+                                }
+                                ?>
                             </h3>
                             <p class="guides-section__item-desc">
                                 <?= $index === 0 ? $guide->post_excerpt : wp_trim_words($guide->post_excerpt, 10, '...') ?>
                             </p>
+
+                            <?php
+                            $pastilles = carbon_get_post_meta($guide->ID, 'td_pastilles');
+                            ?>
+                            <?php if (!empty($pastilles)) : ?>
+                                <div class="guides-section__pills">
+
+                                    <?php foreach ($pastilles as $pastille) : ?>
+                                        <span class="badge badge--light ">
+                                            <?php echo esc_html($pastille['label']); ?>
+                                        </span>
+                                    <?php endforeach ?>
+
+                                </div>
+                            <?php endif ?>
                         </div>
 
                     </a>

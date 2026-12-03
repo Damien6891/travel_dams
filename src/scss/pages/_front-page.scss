@@ -55,12 +55,18 @@
 
         // Header en clair sur fond sombre
         .section-header {
-            max-width: 620px;
+            // max-width: 620px;
             display: flex;
-            flex-direction: column;
+            // flex-direction: column;
             gap: 14px;
             align-items: start;
             margin-bottom: unset;
+
+            &__link {
+                align-self: end;
+                color: abs.$color-secondary;
+                font-weight: abs.$font-weight-medium;
+            }
         }
 
         .section-title {
@@ -228,6 +234,12 @@
             @include line-clamp(3);
         }
 
+    }
+
+    &__pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: abs.spacer(1);
     }
 
     // ---- Petites cartes : image au-dessus sur très petit écran ----
