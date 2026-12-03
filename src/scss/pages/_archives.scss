@@ -1,8 +1,8 @@
 @use '../abstracts/' as abs;
 
 .archive {
-    .content {
-        margin-top: abs.spacer(8);
+    .post-grid {
+        margin-top: abs.spacer(6);
         margin-bottom: abs.spacer(8);
     }
 }
