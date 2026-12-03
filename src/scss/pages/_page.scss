@@ -36,3 +36,15 @@
         font-size: v.$font-size-h2;
     }
 }
+
+.page-template-page-guides {
+    .site-main {
+        margin-bottom: m.spacer(6);
+    }
+
+    .post-grid {
+        margin-top: m.spacer(6);
+    }
+
+    .guides-archive {}
+}
