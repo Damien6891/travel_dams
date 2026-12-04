@@ -10,6 +10,23 @@
 
 $favorites = travel_dams_get_homepage_favorites();
 
+$featured_ids = array_filter(array_map(
+    fn($fav) => $fav['term'] instanceof WP_Term ? $fav['term']->term_id : 0,
+    $favorites
+));
+
+
+$other_destinations = get_terms([
+    'taxonomy'   => 'destination',
+    'childless'  => true,
+    'exclude'    => $featured_ids,
+    'hide_empty' => true,
+    'orderby'    => 'name',
+    'order'      => 'ASC',
+]);
+
+$destinations_count = count($favorites) + count($other_destinations);
+
 if (empty($favorites)) {
     return;
 }
@@ -21,28 +38,13 @@ if (empty($favorites)) {
 
         <div class="section-header">
             <div>
-                <span class="eyebrow eyebrow--accent">11 pays, de l'arménie au vietnam</span>
+                <span class="eyebrow eyebrow--accent"><?= $destinations_count . ' ' . __('pays, de l\'arménie au vietnam', 'travel-dams') ?></span>
                 <h2 class="section-title"><?php esc_html_e('Explorer par destination', 'travel-dams'); ?></h2>
                 <p class="section-header__lead"><?php esc_html_e("Des pays traversés en sac à dos, parfois en quelques jours, parfois pendant un mois. Chacun avec son carnet, et bientôt ses guides.", 'travel-dams'); ?></p>
             </div>
             <a href="<?php echo esc_url(td_get_destinations_page()); ?>" class="section-link"><?php esc_html_e('Toutes les destinations →', 'travel-dams'); ?></a>
         </div>
 
-        <?php
-        $featured_ids = array_filter(array_map(
-            fn($fav) => $fav['term'] instanceof WP_Term ? $fav['term']->term_id : 0,
-            $favorites
-        ));
-
-        $other_destinations = get_terms([
-            'taxonomy'   => 'destination',
-            'childless'  => true,
-            'exclude'    => $featured_ids,
-            'hide_empty' => true,
-            'orderby'    => 'name',
-            'order'      => 'ASC',
-        ]);
-        ?>
 
         <div class="post-grid">
             <?php foreach ($favorites as $favorite) {
