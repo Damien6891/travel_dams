@@ -25,10 +25,11 @@ if (! $carnets_query->have_posts()) {
 
         <div class="section-header">
             <div>
-                <h2 class="section-title"><?php esc_html_e('Dernières Aventures', 'travel-dams'); ?></h2>
-                <p class="section-header__lead"><?php esc_html_e("Des récits immersifs écrits sur le terrain, capturant l'essence même du voyage contemplatif et respectueux.", 'travel-dams'); ?></p>
+                <span class="eyebrow eyebrow--accent"><?= __('Histoires vécues', 'travel-dams') ?></span>
+                <h2 class="section-title"><?php esc_html_e('Carnets de voyages', 'travel-dams'); ?></h2>
+                <p class="section-header__lead"><?php esc_html_e("Recopiés de mes carnets, écrits au jour le jour sur la route : les rencontres, les trajets de nuit, les détours imprévus.", 'travel-dams'); ?></p>
+                <a href="<?php echo esc_url(travel_dams_get_pillar_link(TD_SLUG_CARNETS)); ?>" class="section-link"><?php esc_html_e('Tous les carnets →', 'travel-dams'); ?></a>
             </div>
-            <a href="<?php echo esc_url(travel_dams_get_pillar_link(TD_SLUG_CARNETS)); ?>" class="section-link"><?php esc_html_e('Voir tout →', 'travel-dams'); ?></a>
         </div>
 
         <div class="post-grid">
@@ -39,10 +40,12 @@ if (! $carnets_query->have_posts()) {
                     'template-parts/content-card',
                     null,
                     array(
-                        'variant' => 'photo',
+                        // 'variant' => 'photo',
+                        'variant' => 'background',
                         'eyebrow' => td_format_date_range(carbon_get_post_meta(get_the_ID(), 'trip_start_date'), carbon_get_post_meta(get_the_ID(), 'trip_end_date')),
                         'show_destination_badge' => true,
-                        'badge_label' => td_get_country(get_the_ID())->name
+                        'badge_label' => td_get_country(get_the_ID()) ? td_get_country(get_the_ID())->name : null,
+                        'excerpt' => has_excerpt() ? get_the_excerpt() : null
                     )
                 );
                 ?>

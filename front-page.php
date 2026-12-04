@@ -53,15 +53,15 @@ get_header();
 
     <?php get_template_part('template-parts/front-page/carnets'); ?>
 
-    <?php get_template_part('template-parts/front-page/favorites'); ?>
 
-
-    <!-- <?php get_template_part('template-parts/sections/newsletter', null, array(
-                'eyebrow'     => __('Rejoindre le cercle', 'travel-dams'),
-                'title'       => __('Recevez nos chroniques sauvages', 'travel-dams'),
-                'description' => __('Une fois par mois, recevez une dose d\'inspiration, des récits inédits et des conseils exclusifs directement dans votre boîte mail.', 'travel-dams'),
-                'tone'        => 'darkest',
-            )); ?> -->
+    <?php
+    // get_template_part('template-parts/sections/newsletter', null, array(
+    // 'eyebrow'     => __('Rejoindre le cercle', 'travel-dams'),
+    // 'title'       => __('Recevez nos chroniques sauvages', 'travel-dams'),
+    // 'description' => __('Une fois par mois, recevez une dose d\'inspiration, des récits inédits et des conseils exclusifs directement dans votre boîte mail.', 'travel-dams'),
+    // 'tone'        => 'darkest',
+    // )); 
+    ?>
 
     <?php get_template_part('template-parts/front-page/about-teaser'); ?>
 

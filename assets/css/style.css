@@ -3041,6 +3041,11 @@ html {
   margin: unset;
 }
 
+.carnets-section {
+  padding-block: 96px;
+  background: #f5f4e8;
+}
+
 .country-intro {
   display: flex;
   flex-direction: column;
