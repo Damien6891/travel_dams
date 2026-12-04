@@ -18,7 +18,7 @@ $guides = travel_dams_get_homepage_guides();
 
             <div class="section-header">
                 <div>
-                    <span class="eyebrow eyebrow--secondary"><?= __('Itinéraires testés') ?></span>
+                    <span class="eyebrow eyebrow--secondary"><?= __('Itinéraires testés', 'travel-dams') ?></span>
                     <h2 class="section-title"><?php esc_html_e('Guides pour préparer son voyage', 'travel-dams'); ?></h2>
                     <p class="section-header__lead">
                         <?php esc_html_e("Itinéraires, budget, hébergement : ce que j'aurais aimé savoir avant de partir, tiré de mes propres voyages.", 'travel-dams'); ?>
