@@ -15,5 +15,7 @@ Container::make('term_meta', __('Détails destination', 'travel-dams'))
         Field::make('text', 'hero_image_position', 'Position "object-position"'),
         Field::make('text', 'hero_image_alt_text', ('Texte alternatif'))
             ->set_help_text('Texte alternatif pour image de couverture'),
-        Field::make('image', 'card_image', __('Image afficher dans la carte', 'travel-dams'))
+        Field::make('image', 'card_image', __('Image afficher dans la carte', 'travel-dams')),
+        Field::make('text', 'card_image_alt_text', ('Texte alternatif image card'))
+
     ));

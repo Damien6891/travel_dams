@@ -2,12 +2,14 @@
 
 /**
  * Carte d'affichage d'un article — réutilisée dans toutes les grilles du site
- *
  * @var bool   $args['show_category_badge']    Afficher le badge de catégorie. Défaut : true.
  * @var string $args['variant']                'default' (carte blanche), 'photo' (texte sous l'image,
  *                                              voir ArticleCard) ou 'overlay' (texte incrusté sur l'image).
  * @var bool   $args['feature']                Carte "hero" en bento (occupe 2 colonnes). Défaut false.
  * @var string|null $args['badge_label']        Affiche le badge avec le texte indiqué
+ * @var string|null $args['title']        Titre de la carte
+ * @var string|null $args['link']        Lien vers url de la carte, si null permalink
+ * @var array|null $args
  */
 
 $variant                = $args['variant'] ?? 'default';
@@ -19,8 +21,31 @@ $badge_label            = $args['badge_label'] ?? null;
 $badge_style            = $args['badge_style'] ?? null;
 $highlighted            = $args['highlighted'] ?? false;
 $showHighlighted        = $args['show_highlighted'] ??  false;
-$title                  = carbon_get_post_meta(get_the_ID(), 'breadcrumb_title') ?: get_the_title();
+// $title                  = carbon_get_post_meta(get_the_ID(), 'breadcrumb_title') ?: get_the_title();
+$title = null;
+$image = null;
 $pastilles = carbon_get_post_meta(get_the_ID(), 'td_pastilles');
+$alt_image = $args['alt_image'] ?? null;
+$link = $args['link'] ?? get_the_permalink();
+
+$image_attrs = array('class' => 'content-card__image');
+
+if ($alt_image) {
+    $image_attrs['alt'] = $alt_image;
+}
+
+if (array_key_exists('image', $args)) {
+    $image_id = $args['image'] != 0 ? $args['image'] : null;
+    $image = $image_id ? wp_get_attachment_image($image_id, $highlighted ? 'medium' : 'travel-dams-card', false, $image_attrs) : null;
+} else {
+    $image = has_post_thumbnail() ? get_the_post_thumbnail(get_the_ID(), $highlighted ? 'medium' : 'travel-dams-card', array('class' => 'content-card__image')) : null;
+}
+
+if (array_key_exists('title', $args)) {
+    $title = $args['title'];
+} else {
+    $title = carbon_get_post_meta(get_the_ID(), 'breadcrumb_title') ?: get_the_title();
+}
 
 // $categories   = get_the_category();
 $destinations = get_the_terms(get_the_ID(), 'destination');
@@ -39,8 +64,9 @@ if ($highlighted) {
 <article id="post-<?php the_ID(); ?>" <?php post_class($classes); ?>>
 
     <div class="content-card__thumbnail">
-        <?php if (has_post_thumbnail()) : ?>
-            <?php the_post_thumbnail($highlighted ? 'medium' : 'travel-dams-card', array('class' => 'content-card__image')); ?>
+
+        <?php if ($image) : ?>
+            <?php echo $image ?>
         <?php else : ?>
             <div class="content-card__placeholder" aria-hidden="true"></div>
         <?php endif; ?>
@@ -62,14 +88,12 @@ if ($highlighted) {
         <?php endif ?>
 
         <h3 class="content-card__title">
-            <a href="<?php the_permalink(); ?>"><?= $title ?></a>
+            <a href="<?= $link ?>"><?= $title ?></a>
         </h3>
 
         <?php if ($excerpt) : ?>
             <div class="content-card__excerpt">
                 <?php echo esc_html($excerpt); ?>
-                <?php //echo esc_html(wp_trim_words($excerpt, 20)); 
-                ?>
             </div>
         <?php endif; ?>
 

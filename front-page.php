@@ -41,10 +41,6 @@ get_header();
         ));
     endif; ?>
 
-    <?php get_template_part('template-parts/front-page/carnets'); ?>
-
-    <?php get_template_part('template-parts/front-page/favorites'); ?>
-
     <?php
     $show_highlighted_guides = carbon_get_theme_option('homepage_show_highlighted_guides')
     ?>
@@ -52,6 +48,13 @@ get_header();
     <?php if ($show_highlighted_guides) : ?>
         <?php get_template_part('template-parts/front-page/guides-v2'); ?>
     <?php endif ?>
+
+    <?php get_template_part('template-parts/front-page/destinations') ?>
+
+    <?php get_template_part('template-parts/front-page/carnets'); ?>
+
+    <?php get_template_part('template-parts/front-page/favorites'); ?>
+
 
     <!-- <?php get_template_part('template-parts/sections/newsletter', null, array(
                 'eyebrow'     => __('Rejoindre le cercle', 'travel-dams'),

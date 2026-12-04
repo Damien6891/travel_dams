@@ -6,10 +6,16 @@
   align-items: center;
   gap: abs.spacer(1);
   border-radius: abs.$border-radius-pill;
+  // border: 1px solid abs.$color-border-light;
+  // border-color: abs.$color-border;
+  // border-color: red;
+  // border-width: 1px;
+  padding: 5px 10px;
   font-family: abs.$font-family-base;
   font-weight: abs.$font-weight-medium;
   font-size: abs.$font-size-body-s;
   text-decoration: none;
+  background: abs.$color-white;
   cursor: pointer;
   transition: transform abs.$transition-fast, opacity abs.$transition-fast, background-color abs.$transition-base, color abs.$transition-base, border-color abs.$transition-base;
 
@@ -85,6 +91,16 @@
 
     &:hover {
       color: abs.$color-secondary;
+    }
+  }
+
+  &--white {
+    background-color: abs.$color-white;
+    border: 1px solid abs.$color-border-light;
+
+    &:hover {
+      background-color: abs.$color-secondary;
+      color: abs.$color-white;
     }
   }
 }

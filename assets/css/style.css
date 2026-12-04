@@ -144,6 +144,10 @@ blockquote {
 .label-grotesk--muted {
   color: #737873;
 }
+.eyebrow--secondary,
+.label-grotesk--secondary {
+  color: #f6b74d;
+}
 
 .site-header {
   position: fixed;
@@ -558,10 +562,12 @@ body.admin-bar .site-header {
   align-items: center;
   gap: 8px;
   border-radius: 9999px;
+  padding: 5px 10px;
   font-family: "Plus Jakarta Sans", sans-serif;
   font-weight: 500;
   font-size: 0.875rem;
   text-decoration: none;
+  background: #ffffff;
   cursor: pointer;
   transition: transform 0.15s ease-in-out, opacity 0.15s ease-in-out, background-color 0.25s ease-in-out, color 0.25s ease-in-out, border-color 0.25s ease-in-out;
 }
@@ -622,6 +628,14 @@ body.admin-bar .site-header {
 }
 .btn--dark:hover {
   color: #f6b74d;
+}
+.btn--white {
+  background-color: #ffffff;
+  border: 1px solid rgba(115, 120, 115, 0.144);
+}
+.btn--white:hover {
+  background-color: #f6b74d;
+  color: #ffffff;
 }
 
 .badge {
@@ -1331,11 +1345,16 @@ body.admin-bar .site-header {
   color: #06a68e;
 }
 .hero--archive {
-  min-height: 90vh;
+  min-height: 40vh;
+  padding-top: var(--header-height);
 }
 .hero--archive:not(.hero--has-image) {
   background-color: #354438;
   color: #1c1d1e;
+}
+.hero--archive .hero__subtitle {
+  color: #ffffff;
+  font-style: normal;
 }
 
 .main-navigation {
@@ -1607,6 +1626,36 @@ body.admin-bar .site-header {
   -o-object-fit: cover;
   object-fit: cover;
   flex-shrink: 0;
+}
+
+.filter-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 16px;
+}
+.filter-nav__title {
+  text-transform: uppercase;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.6875rem;
+  flex-basis: 60px;
+}
+.filter-nav__pill {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(115, 120, 115, 0.144);
+  font-size: 0.875rem;
+}
+.filter-nav__pill.is-current {
+  background: #354438;
+  color: #ffffff;
+  font-weight: 700;
+}
+.filter-nav__count {
+  color: #737873;
+  margin-left: 4px;
 }
 
 .container {
@@ -2802,12 +2851,15 @@ html {
   border-radius: 40px;
 }
 .guides-section__panel .section-header {
-  max-width: 620px;
   display: flex;
-  flex-direction: column;
   gap: 14px;
   align-items: start;
   margin-bottom: unset;
+}
+.guides-section__panel .section-header__link {
+  align-self: end;
+  color: #f6b74d;
+  font-weight: 500;
 }
 .guides-section__panel .section-title {
   margin: 0;
@@ -2954,6 +3006,11 @@ html {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+.guides-section__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 @media (max-width: 480px) {
   .guides-section__item:not(.guides-section__item--main) {
     flex-direction: column;
@@ -2963,6 +3020,25 @@ html {
     aspect-ratio: 16/9;
     min-height: 0;
   }
+}
+
+.destination-section .content-card__eyebrow {
+  color: #f6b74d;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.destination-section .other-destinations {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.destination-section .other-destinations__title {
+  text-transform: uppercase;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.75rem;
+  margin: unset;
 }
 
 .country-intro {
@@ -3193,8 +3269,8 @@ html {
   color: #354438;
 }
 
-.archive .content {
-  margin-top: 80px;
+.archive .post-grid {
+  margin-top: 48px;
   margin-bottom: 80px;
 }
 
@@ -3229,6 +3305,12 @@ html {
   font-size: 2.25rem;
 }
 
+.page-template-page-guides .site-main {
+  margin-bottom: 48px;
+}
+.page-template-page-guides .post-grid {
+  margin-top: 48px;
+}
 .u-max-h-sm img,
 .u-max-h-sm video {
   width: 100%;

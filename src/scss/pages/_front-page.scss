@@ -255,3 +255,29 @@
         }
     }
 }
+
+.destination-section {
+
+    .content-card {
+        &__eyebrow {
+            color: abs.$color-secondary;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    }
+
+    .other-destinations {
+        margin-top: abs.spacer(5);
+        display: flex;
+        flex-wrap: wrap;
+        gap: abs.spacer(1);
+        align-items: center;
+
+        &__title {
+            text-transform: uppercase;
+            font-family: abs.$font-family-label;
+            font-size: abs.$font-size-label-m;
+            margin: unset;
+        }
+    }
+}

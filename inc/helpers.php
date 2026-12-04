@@ -194,10 +194,12 @@ function travel_dams_get_homepage_favorites()
         }
 
         $image_id = absint(carbon_get_term_meta($term_id, 'card_image')) ?: absint(carbon_get_term_meta($source_id, 'card_image'));
+        $alt_image = carbon_get_term_meta($term_id, 'card_image_alt_text') ? carbon_get_term_meta($term_id, 'card_image_alt_text') : null;
 
         $favorites[] = array(
             'term' => $term,
             'image_id' => $image_id,
+            'alt_image' => $alt_image,
             'description' => ($row[$override_key] ?? '') ?: wp_trim_words($term->description, 6, '...')
         );
     }
