@@ -84,7 +84,7 @@
 			<div class="footer-widgets__column footer-about">
 				<p class="footer-about__title"><?php esc_html_e('À propos', 'travel-dams'); ?></p>
 				<p class="footer-about__text">
-					<?php esc_html_e('Simplement quelqu\'un qui aime voyager et partager sa passion.', 'travel-dams'); ?>
+					<?php esc_html_e('Des paysages, des rencontres, et un peu de hasard.', 'travel-dams'); ?>
 				</p>
 				<ul class="footer-about__socials">
 					<li class="footer-about__social-item">
