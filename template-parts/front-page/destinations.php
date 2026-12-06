@@ -38,7 +38,7 @@ if (empty($favorites)) {
 
         <div class="section-header">
             <div>
-                <span class="eyebrow eyebrow--accent"><?= $destinations_count . ' ' . __('pays, de l\'arménie au vietnam', 'travel-dams') ?></span>
+                <span class="eyebrow eyebrow--accent"><?= $destinations_count . ' ' . __('pays, de l\'Arménie au Vietnam', 'travel-dams') ?></span>
                 <h2 class="section-title"><?php esc_html_e('Explorer par destination', 'travel-dams'); ?></h2>
                 <p class="section-header__lead"><?php esc_html_e("Des pays traversés en sac à dos, parfois en quelques jours, parfois pendant un mois. Chacun avec son carnet, et bientôt ses guides.", 'travel-dams'); ?></p>
             </div>
