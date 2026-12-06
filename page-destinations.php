@@ -13,7 +13,8 @@ get_header();
         'context'  => 'destinations',
         'eyebrow'  => __('Explorer le monde', 'travel-dams'),
         'title'    => get_the_title(),
-        'subtitle' => __('Deux continents, dix pays, un même engagement : le voyage lent et respectueux des terres que nous traversons.', 'travel-dams'),
+        'subtitle' => get_the_excerpt() ?? null,
+        // 'subtitle' => __('Deux continents, dix pays, un même engagement : le voyage lent et respectueux des terres que nous traversons.', 'travel-dams'),
         'image_id' => get_post_thumbnail_id(),
     ]); ?>
 
