@@ -456,3 +456,9 @@ function td_get_guides_category_ids()
 
     return array_values(array_filter($ids));
 }
+
+function td_get_category_card_label(WP_Term $cat): string
+{
+    $singular = carbon_get_term_meta($cat->term_id, 'td_singular_label');
+    return $singular ?: $cat->name;
+}

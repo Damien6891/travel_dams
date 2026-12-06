@@ -46,7 +46,7 @@ $guides = travel_dams_get_homepage_guides();
                             <div class="guides-section__item-eyebrow">
 
                                 <span class="badge <?= $class ?>">
-                                    <?= $category->name ?>
+                                    <?= td_get_category_card_label($category) ?>
                                 </span>
                                 <?php if (td_get_country($guide->ID)) : ?>
                                     <span class="guides-section__item-country">
