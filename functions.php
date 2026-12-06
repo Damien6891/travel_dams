@@ -573,6 +573,9 @@ require get_template_directory() . '/inc/comments.php';
 /** guides filter */
 require get_template_directory() . '/inc/guides-filters.php';
 
+/** Fallback alt image */
+require get_template_directory() . '/inc/image-alt-fallback.php';
+
 
 /** Modify query carnets de voyages by trip date */
 require get_template_directory() . '/inc/query-modifications.php';
