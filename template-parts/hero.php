@@ -58,14 +58,26 @@ if ($hero_image_position && 'center' !== $hero_image_position) {
     <?php endif; ?>
 
     <div class="hero__content">
-        <?php if ($hero_eyebrow) : ?>
-            <span class="hero__eyebrow eyebrow badge badge--eyebrow-dark"><?php echo esc_html($hero_eyebrow); ?></span>
-        <?php endif; ?>
 
-        <?php if ($hero_title) : ?>
-            <<?php echo $hero_tag; ?> class="hero__title"><?php echo esc_html($hero_title); ?></<?php echo $hero_tag; ?>>
-            <!-- <?php var_dump($hero_tag) ?> -->
-        <?php endif; ?>
+        <?php if (is_front_page()) : ?>
+            <h1 class="hero__title">
+                <span class="hero__eyebrow eyebrow badge badge--eyebrow-dark"><?php echo esc_html($hero_eyebrow); ?></span>
+                <?php echo esc_html($hero_title); ?>
+            </h1>
+
+        <?php else : ?>
+
+            <?php if ($hero_eyebrow) : ?>
+                <span class="hero__eyebrow eyebrow badge badge--eyebrow-dark"><?php echo esc_html($hero_eyebrow); ?></span>
+            <?php endif; ?>
+
+            <?php if ($hero_title) : ?>
+                <<?php echo $hero_tag; ?> class="hero__title"><?php echo esc_html($hero_title); ?></<?php echo $hero_tag; ?>>
+            <?php endif; ?>
+
+        <?php endif ?>
+
+
 
         <?php if ($hero_byline) : ?>
             <span class="hero__byline"><?php echo esc_html($hero_byline); ?></span>

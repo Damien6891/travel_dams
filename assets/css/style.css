@@ -1292,6 +1292,11 @@ body.admin-bar .site-header {
   min-height: 90vh;
   align-items: center;
 }
+.hero--front-page .hero__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 .hero--front-page .hero__content {
   text-align: center;
   max-width: 640px;
