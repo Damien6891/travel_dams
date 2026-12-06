@@ -10,6 +10,12 @@ $about_page = get_page_by_path('a-propos'); // adapte le slug à ta page réelle
 $link = td_get_translated_option('about_page', 'td_resolve_page_link');
 $description = td_get_translated_option('homepage_about');
 $image_id = carbon_get_theme_option('homepage_about_image');
+$image_attr = null;
+
+if (pll_current_language() === 'en') {
+    $image_attr['alt'] = carbon_get_theme_option('homepage_about_image_alt');
+}
+
 ?>
 
 <section class="about-teaser">
@@ -18,7 +24,7 @@ $image_id = carbon_get_theme_option('homepage_about_image');
         <div class="about-teaser__container">
             <div class="about-teaser__image">
 
-                <img src="<?= wp_get_attachment_image_url($image_id, 'large') ?>" alt="">
+                <?= wp_get_attachment_image($image_id, 'large', false, $image_attr) ?>
 
             </div>
 

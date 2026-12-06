@@ -86,5 +86,6 @@ Container::make('theme_options', __('Accueil', 'travel-dams'))
             ))
             ->set_max(1),
         Field::make('image', 'homepage_about_image', 'Image section à propos')
-            ->set_type(array('image'))
+            ->set_type(array('image')),
+        Field::make('text', 'homepage_about_image_alt', 'Texte alternatif pour l\'image version anglais')
     ));
