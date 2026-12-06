@@ -26,7 +26,7 @@ if (! $carnets_query->have_posts()) {
         <div class="section-header">
             <div>
                 <span class="eyebrow eyebrow--accent"><?= __('Histoires vécues', 'travel-dams') ?></span>
-                <h2 class="section-title"><?php esc_html_e('Carnets de voyages', 'travel-dams'); ?></h2>
+                <h2 class="section-title"><?php esc_html_e('Carnets de voyage', 'travel-dams'); ?></h2>
                 <p class="section-header__lead"><?php esc_html_e("Recopiés de mes carnets, écrits au jour le jour sur la route : les rencontres, les trajets de nuit, les détours imprévus.", 'travel-dams'); ?></p>
                 <a href="<?php echo esc_url(travel_dams_get_pillar_link(TD_SLUG_CARNETS)); ?>" class="section-link"><?php esc_html_e('Tous les carnets →', 'travel-dams'); ?></a>
             </div>
