@@ -12,6 +12,8 @@
  * @var array|null $args
  */
 
+$term                   = $args['term'] ?? null;
+$post_id                = $term ? null : get_the_ID();
 $variant                = $args['variant'] ?? 'default';
 $feature                = ! empty($args['feature']);
 $eyebrow                = $args['eyebrow'] ?? null;
@@ -48,7 +50,7 @@ if (array_key_exists('title', $args)) {
 }
 
 // $categories   = get_the_category();
-$destinations = get_the_terms(get_the_ID(), 'destination');
+// $destinations = get_the_terms(get_the_ID(), 'destination');
 
 $classes = array('content-card', 'content-card--' . $variant);
 if ($feature) {
@@ -61,61 +63,65 @@ if ($highlighted) {
 
 ?>
 
-<article id="post-<?php the_ID(); ?>" <?php post_class($classes); ?>>
-
-    <div class="content-card__thumbnail">
-
-        <?php if ($image) : ?>
-            <?php echo $image ?>
-        <?php else : ?>
-            <div class="content-card__placeholder" aria-hidden="true"></div>
-        <?php endif; ?>
-
-        <?php if ($badge_label) : ?>
-            <span class="badge <?= $badge_style ? 'badge--' . $badge_style : 'badge--tag' ?> content-card__badge">
-                <?php echo esc_html($badge_label); ?>
-            </span>
-        <?php endif; ?>
-
-    </div>
-
-    <div class="content-card__body">
-
-        <?php if ($eyebrow) : ?>
-            <div class="content-card__eyebrow">
-                <?= $eyebrow ?>
-            </div>
+<?php if ($term) : ?>
+    <article class="<?php echo esc_attr(implode(' ', array_merge($classes, ['content-card--term', 'destination-' . $term->slug]))); ?>">
+    <?php else : ?>
+        <article id="post-<?php the_ID(); ?>" <?php post_class($classes); ?>>
         <?php endif ?>
 
-        <h3 class="content-card__title">
-            <a href="<?= $link ?>"><?= $title ?></a>
-        </h3>
+        <div class="content-card__thumbnail">
 
-        <?php if ($excerpt) : ?>
-            <div class="content-card__excerpt">
-                <?php echo esc_html($excerpt); ?>
-            </div>
-        <?php endif; ?>
+            <?php if ($image) : ?>
+                <?php echo $image ?>
+            <?php else : ?>
+                <div class="content-card__placeholder" aria-hidden="true"></div>
+            <?php endif; ?>
 
-        <?php if ($footer_content || !empty($pastilles)) : ?>
-            <div class="content-card__footer">
-                <?php if ($footer_content) : ?>
-                    <span><?= $footer_content ?></span>
-                <?php endif ?>
+            <?php if ($badge_label) : ?>
+                <span class="badge <?= $badge_style ? 'badge--' . $badge_style : 'badge--tag' ?> content-card__badge">
+                    <?php echo esc_html($badge_label); ?>
+                </span>
+            <?php endif; ?>
 
-                <?php if (!empty($pastilles)) : ?>
-                    <div class="badges">
-                        <?php foreach ($pastilles as $pastille) : ?>
-                            <span class="badge badge--light ">
-                                <?php echo esc_html($pastille['label']); ?>
-                            </span>
-                        <?php endforeach ?>
-                    </div>
-                <?php endif ?>
-            </div>
-        <?php endif ?>
+        </div>
+
+        <div class="content-card__body">
+
+            <?php if ($eyebrow) : ?>
+                <div class="content-card__eyebrow">
+                    <?php echo esc_html($eyebrow) ?>
+                </div>
+            <?php endif ?>
+
+            <h3 class="content-card__title">
+                <a href="<?= esc_url($link) ?>"><?= esc_html($title) ?></a>
+            </h3>
+
+            <?php if ($excerpt) : ?>
+                <div class="content-card__excerpt">
+                    <?php echo esc_html($excerpt); ?>
+                </div>
+            <?php endif; ?>
+
+            <?php if ($footer_content || !empty($pastilles)) : ?>
+                <div class="content-card__footer">
+                    <?php if ($footer_content) : ?>
+                        <span><?= $footer_content ?></span>
+                    <?php endif ?>
+
+                    <?php if (!empty($pastilles)) : ?>
+                        <div class="badges">
+                            <?php foreach ($pastilles as $pastille) : ?>
+                                <span class="badge badge--light ">
+                                    <?php echo esc_html($pastille['label']); ?>
+                                </span>
+                            <?php endforeach ?>
+                        </div>
+                    <?php endif ?>
+                </div>
+            <?php endif ?>
 
 
-    </div>
+        </div>
 
-</article>
+        </article>

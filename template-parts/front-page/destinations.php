@@ -61,12 +61,14 @@ if (empty($favorites)) {
                     'template-parts/content-card',
                     null,
                     array(
+                        'term'      => $term,
                         'variant'   => 'overlay',
-                        'eyebrow'   => $parent->name,
-                        'title'     => $favorite['term']->name,
-                        'image'     => $favorite['image_id'] ?? null,
-                        'alt_image' => $favorite['alt_image'],
-                        'link'      => $category_link,
+                        'eyebrow'   => $parent && !is_wp_error($parent) ? $parent->name : null,
+                        'title'     => $term->name,
+                        'image'     => $favorite['image_id'] ?? 0,
+                        'alt_image' => $favorite['alt_image'] ?? null,
+                        'link'      => get_term_link($term),
+                        // 'link'      => $category_link,
                         'excerpt'   => $term->description
                     )
                 );
