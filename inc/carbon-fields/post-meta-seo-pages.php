@@ -32,4 +32,6 @@ Container::make('post_meta', __('SEO', 'travel-dams'))
             ->set_help_text(__('~155 caractères. Laisser vide : aucune meta description, Google choisit lui-même un extrait de la page.', 'travel-dams'))
             ->set_attribute('maxLength', 170)
             ->set_rows(3),
+
+        Field::make('text', 'cover_alt_page', 'Texte alternatif pour image de couverture en anglais.')
     ));

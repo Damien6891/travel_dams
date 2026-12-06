@@ -26,6 +26,7 @@ get_header();
 		'title'   => get_the_title(),
 		'byline'  => get_the_excerpt(),
 		'image_id' =>  get_post_thumbnail_id(),
+		'image_alt' => carbon_get_post_meta(get_the_ID(), 'cover_alt_page') ??  null
 	))
 	?>
 
