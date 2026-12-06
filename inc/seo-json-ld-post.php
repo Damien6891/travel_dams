@@ -51,12 +51,15 @@ add_action('wp_head', function () {
         'dateModified'     => get_the_modified_date('c', $post_id),
         'author'           => array(
             '@type' => 'Person',
+            '@id'   => travel_dams_schema_ids()['person'],
             'name'  => get_the_author_meta('display_name', $author_id),
-            'url'   => travel_dams_absolute_url(get_author_posts_url($author_id)), // seo-helpers.php
+            // 'url'   => travel_dams_absolute_url(get_author_posts_url($author_id)), // seo-helpers.php
+            'url'   => travel_dams_absolute_url(get_permalink(travel_dams_get_about_page_id())),
         ),
         'publisher'        => array(
-            '@type' => 'Organization',
-            'name'  => html_entity_decode(get_bloginfo('name')),
+            '@id'   => travel_dams_schema_ids()['person'],
+            // '@type' => 'Organization',
+            // 'name'  => html_entity_decode(get_bloginfo('name')),
         ),
         'mainEntityOfPage' => array(
             '@type' => 'WebPage',

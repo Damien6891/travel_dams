@@ -518,6 +518,8 @@ require get_template_directory() . '/inc/taxonomies.php';
 /** MEDIA FOLDERS */
 require_once get_theme_file_path('inc/media-folders.php');
 
+require get_template_directory() . '/inc/helpers.php';
+
 /**
  * SEO
  */
@@ -530,6 +532,7 @@ require get_template_directory() . '/inc/seo-open-graph.php';
 require get_template_directory() . '/inc/seo-json-ld-breadcrumb.php';
 require get_template_directory() . '/inc/seo-json-ld-post.php';
 require get_template_directory() . '/inc/seo-robot.php';
+require get_template_directory() . '/inc/seo-json-ld-site.php';
 require_once get_template_directory() . '/inc/seo-canonical.php';
 
 
@@ -543,7 +546,6 @@ require get_template_directory() . '/inc/class-travel-dams-nav-walker.php';
  */
 require get_template_directory() . '/inc/custom-header.php';
 
-require get_template_directory() . '/inc/helpers.php';
 require get_template_directory() . '/inc/helpers/terms.php';
 require get_template_directory() . '/inc/related-content.php';
 
