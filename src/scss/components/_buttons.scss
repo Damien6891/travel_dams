@@ -74,6 +74,17 @@
     }
   }
 
+  &--outline-white {
+    background-color: transparent;
+    color: abs.$color-white;
+    border: 1px solid abs.$color-white;
+
+    &:hover {
+      background-color: abs.$color-white;
+      color: abs.$color-primary-dark;
+    }
+  }
+
   &--ghost {
     background-color: transparent;
     color: inherit;
@@ -97,6 +108,7 @@
   &--white {
     background-color: abs.$color-white;
     border: 1px solid abs.$color-border-light;
+    color: abs.$color-text-body;
 
     &:hover {
       background-color: abs.$color-secondary;

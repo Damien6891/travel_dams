@@ -64,6 +64,7 @@ if ($hero_image_position && 'center' !== $hero_image_position) {
 
         <?php if ($hero_title) : ?>
             <<?php echo $hero_tag; ?> class="hero__title"><?php echo esc_html($hero_title); ?></<?php echo $hero_tag; ?>>
+            <!-- <?php var_dump($hero_tag) ?> -->
         <?php endif; ?>
 
         <?php if ($hero_byline) : ?>

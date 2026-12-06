@@ -613,6 +613,15 @@ body.admin-bar .site-header {
   background-color: #f6b74d;
   color: #1c1d1e;
 }
+.btn--outline-white {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+}
+.btn--outline-white:hover {
+  background-color: #ffffff;
+  color: #1c1d1e;
+}
 .btn--ghost {
   background-color: transparent;
   color: inherit;
@@ -632,6 +641,7 @@ body.admin-bar .site-header {
 .btn--white {
   background-color: #ffffff;
   border: 1px solid rgba(115, 120, 115, 0.144);
+  color: #2B2B2B;
 }
 .btn--white:hover {
   background-color: #f6b74d;

@@ -24,19 +24,30 @@ get_header();
             'context'  => 'front-page',
             'eyebrow'  => __('Blog voyage · Sac à dos · Petit budget', 'travel-dams'),
             'title'    => get_the_title(),
+            'subtitle' => get_the_excerpt(),
             // 'title'    => __("Dix ans de carnets de voyage, écrits à la main", 'travel-dams'),
-            'subtitle' => __('Des récits de routard, souvent seul, parfois à deux, en Asie et en Europe. Et des guides pour voyager simplement, sans se ruiner.', 'travel-dams'),
+            // 'subtitle' => __('Des récits de routard, souvent seul, parfois à deux, en Asie et en Europe. Et des guides pour voyager simplement, sans se ruiner.', 'travel-dams'),
             'ctas'     => array(
                 array(
-                    'label'   => __("Lire les carnets", 'travel-dams'),
-                    'url'     => travel_dams_get_pillar_link(TD_SLUG_CARNETS),
-                    'variant' => 'primary',
+                    'label'   => __("Lire les guides", 'travel-dams'),
+                    'url'     => td_get_guides_page_url(),
+                    'variant' => 'accent',
                 ),
                 array(
-                    'label'   => __('Voir les destinations', 'travel-dams'),
-                    'url'     => home_url('/destinations/'),
-                    'variant' => 'outline',
+                    'label'   => __('Voir les carnets', 'travel-dams'),
+                    'url'     => travel_dams_get_pillar_link(TD_SLUG_CARNETS),
+                    'variant' => 'outline-white',
                 ),
+                // array(
+                //     'label'   => __("Lire les carnets", 'travel-dams'),
+                //     'url'     => travel_dams_get_pillar_link(TD_SLUG_CARNETS),
+                //     'variant' => 'primary',
+                // ),
+                // array(
+                //     'label'   => __('Voir les destinations', 'travel-dams'),
+                //     'url'     => home_url('/destinations/'),
+                //     'variant' => 'outline',
+                // ),
             ),
         ));
     endif; ?>
