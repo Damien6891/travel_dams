@@ -4,7 +4,7 @@
 		<div class="footer-widgets">
 
 			<nav class="footer-widgets__column footer-nav" aria-label="<?php esc_attr_e('Rubriques', 'travel-dams'); ?>">
-				<h2 class="footer-nav__title"><?php esc_html_e('Rubriques', 'travel-dams'); ?></h2>
+				<p class="footer-nav__title"><?php esc_html_e('Rubriques', 'travel-dams'); ?></p>
 				<ul class="footer-nav__list">
 					<?php
 					// Slugs de référence en FR (langue par défaut du site)
@@ -54,7 +54,7 @@
 			</nav>
 
 			<nav class="footer-widgets__column footer-destinations" aria-label="<?php esc_attr_e('Destinations', 'travel-dams'); ?>">
-				<h2 class="footer-destinations__title"><?php esc_html_e('Destinations', 'travel-dams'); ?></h2>
+				<p class="footer-destinations__title"><?php esc_html_e('Destinations', 'travel-dams'); ?></p>
 				<ul class="footer-destinations__list">
 					<?php
 					$zones = get_terms(array(
@@ -82,7 +82,7 @@
 			</nav>
 
 			<div class="footer-widgets__column footer-about">
-				<h2 class="footer-about__title"><?php esc_html_e('À propos', 'travel-dams'); ?></h2>
+				<p class="footer-about__title"><?php esc_html_e('À propos', 'travel-dams'); ?></p>
 				<p class="footer-about__text">
 					<?php esc_html_e('Simplement quelqu\'un qui aime voyager et partager sa passion.', 'travel-dams'); ?>
 				</p>
