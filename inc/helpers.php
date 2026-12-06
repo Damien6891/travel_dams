@@ -77,6 +77,40 @@ function td_get_guides_category()
 }
 
 /**
+ * IDs d'une catégorie et de toutes ses traductions Polylang,
+ * à partir de son slug en langue de référence (français).
+ *
+ * @return int[]
+ */
+function td_get_category_translation_ids(string $slug): array
+{
+    static $cache = [];
+
+    if (isset($cache[$slug])) {
+        return $cache[$slug];
+    }
+
+    $terms = get_terms([
+        'taxonomy'   => 'category',
+        'slug'       => $slug,
+        'hide_empty' => false,
+        'number'     => 1,
+        'fields'     => 'ids',
+        'lang'       => '', // contourne le filtrage de langue de Polylang
+    ]);
+
+    if (is_wp_error($terms) || empty($terms)) {
+        return $cache[$slug] = [];
+    }
+
+    $term_id = (int) $terms[0];
+
+    return $cache[$slug] = function_exists('pll_get_term_translations')
+        ? array_map('intval', array_values(pll_get_term_translations($term_id)))
+        : [$term_id];
+}
+
+/**
  * Vérifie si un post appartient à une catégorie (ou à l'une de ses traductions Polylang).
  *
  * @param string           $slug Slug de la catégorie dans la langue de référence (ex. TD_SLUG_CARNETS).
@@ -108,6 +142,16 @@ function td_in_category(string $slug, $post = null): bool
     }
 
     return ! empty($cache[$slug]) && has_category($cache[$slug], $post);
+}
+
+/**
+ * Vérifie si on est sur l'archive d'une catégorie (ou de l'une de ses traductions).
+ */
+function td_is_category_archive(string $slug): bool
+{
+    $ids = td_get_category_translation_ids($slug);
+
+    return $ids && is_category($ids);
 }
 
 /**

@@ -26,12 +26,28 @@ $image_id = carbon_get_term_meta($current_category->term_id, 'category_cover_ima
 
 
         <div class="container">
+
             <?php
-            get_template_part('template-parts/navigation/filter-nav', null, [
-                'title'      => __('Type', 'travel_dams'),
-                'aria_label' => __('Filtrer les guides par type', 'travel_dams'),
-                'items'      => td_get_guides_type_filters(),
-            ]);
+            // if (td_is_category_archive(TD_SLUG_CARNETS)) {
+            //     get_template_part('template-parts/navigation/filter-nav', null, [
+            //         'title'      => __('Pays', 'travel_dams'),
+            //         'aria_label' => __('Guides par pays', 'travel_dams'),
+            //         'items'      => td_get_guides_country_filters(),
+            //     ]);
+            // } else {
+            //     get_template_part('template-parts/navigation/filter-nav', null, [
+            //         'title'      => __('Type', 'travel_dams'),
+            //         'aria_label' => __('Filtrer les guides par type', 'travel_dams'),
+            //         'items'      => td_get_guides_type_filters(),
+            //     ]);
+            // }
+            if (!td_is_category_archive(TD_SLUG_CARNETS)) {
+                get_template_part('template-parts/navigation/filter-nav', null, [
+                    'title'      => __('Type', 'travel_dams'),
+                    'aria_label' => __('Filtrer les guides par type', 'travel_dams'),
+                    'items'      => td_get_guides_type_filters(),
+                ]);
+            }
             ?>
 
             <?php if (have_posts()) : ?>
