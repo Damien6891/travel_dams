@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Travel Dams\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 14:25+0000\n"
+"POT-Creation-Date: 2026-12-06 22:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -103,14 +103,11 @@ msgid "Carnet de voyage · %s"
 msgstr ""
 
 #: footer.php:12 taxonomy-destination.php:102
+#: template-parts/front-page/carnets.php:29
 msgid "Carnets de voyage"
 msgstr ""
 
-#: template-parts/front-page/carnets.php:29
-msgid "Carnets de voyages"
-msgstr ""
-
-#: functions.php:631
+#: functions.php:633
 msgid "Chapeau (carnet)"
 msgstr ""
 
@@ -178,10 +175,8 @@ msgid ""
 "un mois. Chacun avec son carnet, et bientôt ses guides."
 msgstr ""
 
-#: front-page.php:28
-msgid ""
-"Des récits de routard, souvent seul, parfois à deux, en Asie et en Europe. "
-"Et des guides pour voyager simplement, sans se ruiner."
+#: footer.php:87
+msgid "Des paysages, des rencontres, et un peu de hasard."
 msgstr ""
 
 #: inc/carbon-fields/options-homepage.php:29
@@ -210,12 +205,6 @@ msgstr ""
 msgid "Destinations coup de cœur"
 msgstr ""
 
-#: page-destinations.php:16
-msgid ""
-"Deux continents, dix pays, un même engagement : le voyage lent et "
-"respectueux des terres que nous traversons."
-msgstr ""
-
 #: inc/carbon-fields/term-meta-destination-country.php:28
 msgid "Devise"
 msgstr ""
@@ -240,12 +229,12 @@ msgstr ""
 msgid "En bref"
 msgstr ""
 
-#: template-parts/front-page/about-teaser.php:35
 #: template-parts/front-page/about-teaser.php:41
+#: template-parts/front-page/about-teaser.php:47
 msgid "En savoir plus"
 msgstr ""
 
-#: template-parts/front-page/destinations.php:80
+#: template-parts/front-page/destinations.php:82
 msgid "Et aussi"
 msgstr ""
 
@@ -263,7 +252,7 @@ msgstr ""
 msgid "Explorer par destination"
 msgstr ""
 
-#: header.php:66
+#: header.php:70
 msgid "Fermer le menu"
 msgstr ""
 
@@ -309,7 +298,7 @@ msgid "Image afficher dans la carte"
 msgstr ""
 
 #: inc/carbon-fields/term-meta-category.php:10
-#: inc/carbon-fields/term-meta-category.php:13
+#: inc/carbon-fields/term-meta-category.php:14
 msgid "Image de couverture"
 msgstr ""
 
@@ -322,6 +311,7 @@ msgid "Instagram"
 msgstr ""
 
 #: template-parts/destination/content-guides.php:44
+#: template-parts/front-page/guides-v2.php:21
 msgid "Itinéraires testés"
 msgstr ""
 
@@ -360,19 +350,19 @@ msgstr ""
 msgid "Lire le guide →"
 msgstr ""
 
-#: front-page.php:31
-msgid "Lire les carnets"
+#: front-page.php:32
+msgid "Lire les guides"
 msgstr ""
 
 #: footer.php:122
 msgid "Mentions légales"
 msgstr ""
 
-#: header.php:60
+#: header.php:64
 msgid "Menu"
 msgstr ""
 
-#: inc/carbon-fields/post-meta-seo-pages.php:51
+#: inc/carbon-fields/post-meta-seo-pages.php:31
 #: inc/carbon-fields/post-meta-seo.php:19
 #: inc/carbon-fields/term-meta-destination-seo.php:31
 msgid "Meta description"
@@ -390,7 +380,7 @@ msgstr ""
 msgid "Modifier la destination"
 msgstr ""
 
-#: template-parts/front-page/about-teaser.php:29
+#: template-parts/front-page/about-teaser.php:35
 msgid "Moi, c'est Damien"
 msgstr ""
 
@@ -414,11 +404,11 @@ msgstr ""
 msgid "Pages:"
 msgstr ""
 
-#: page-destinations.php:46
+#: page-destinations.php:47
 msgid "Par continent"
 msgstr ""
 
-#: page-destinations.php:47
+#: page-destinations.php:48
 msgid "Parcourir"
 msgstr ""
 
@@ -464,7 +454,7 @@ msgid "Pays"
 msgstr ""
 
 #: template-parts/front-page/destinations.php:41
-msgid "pays, de l'arménie au vietnam"
+msgid "pays, de l'Arménie au Vietnam"
 msgstr ""
 
 #: inc/carbon-fields/term-meta-destination-country.php:31
@@ -485,7 +475,7 @@ msgid ""
 "battus."
 msgstr ""
 
-#: category.php:58 functions.php:865
+#: category.php:58 functions.php:867
 msgid "Précédent"
 msgstr ""
 
@@ -497,11 +487,11 @@ msgstr ""
 msgid "Publier"
 msgstr ""
 
-#: page-destinations.php:65
+#: page-destinations.php:66
 msgid "Recevez un email dès qu'un nouveau pays ou carnet rejoint la carte."
 msgstr ""
 
-#: header.php:117
+#: header.php:121
 msgid "Rechercher"
 msgstr ""
 
@@ -509,7 +499,7 @@ msgstr ""
 msgid "Rechercher une destination"
 msgstr ""
 
-#: header.php:118
+#: header.php:122
 msgid "Rechercher..."
 msgstr ""
 
@@ -519,7 +509,7 @@ msgid ""
 "rencontres, les trajets de nuit, les détours imprévus."
 msgstr ""
 
-#: page-destinations.php:63 template-parts/sections/newsletter.php:18
+#: page-destinations.php:64 template-parts/sections/newsletter.php:18
 msgid "Rejoindre le cercle"
 msgstr ""
 
@@ -539,14 +529,10 @@ msgstr ""
 msgid "S'inscrire"
 msgstr ""
 
-#: inc/carbon-fields/post-meta-seo-pages.php:38
+#: inc/carbon-fields/post-meta-seo-pages.php:24
 #: inc/carbon-fields/post-meta-seo.php:13
 #: inc/carbon-fields/term-meta-destination-seo.php:15
 msgid "SEO"
-msgstr ""
-
-#: footer.php:87
-msgid "Simplement quelqu'un qui aime voyager et partager sa passion."
 msgstr ""
 
 #: single-carnet.php:85 template-parts/content-guide.php:23
@@ -554,11 +540,11 @@ msgstr ""
 msgid "Sommaire"
 msgstr ""
 
-#: header.php:121
+#: header.php:125
 msgid "Subscribe"
 msgstr ""
 
-#: category.php:59 functions.php:866
+#: category.php:59 functions.php:868
 msgid "Suivant"
 msgstr ""
 
@@ -578,7 +564,7 @@ msgstr ""
 msgid "Titre"
 msgstr ""
 
-#: inc/carbon-fields/post-meta-seo-pages.php:47
+#: inc/carbon-fields/post-meta-seo-pages.php:27
 #: inc/carbon-fields/post-meta-seo.php:16
 #: inc/carbon-fields/term-meta-destination-seo.php:27
 msgid "Titre SEO"
@@ -616,7 +602,7 @@ msgstr ""
 msgid "Toutes les destinations →"
 msgstr ""
 
-#: functions.php:623
+#: functions.php:625
 msgid "Travel Dam's"
 msgstr ""
 
@@ -636,12 +622,12 @@ msgstr ""
 msgid "Un commentaire sur &ldquo;%1$s&rdquo;"
 msgstr ""
 
-#: page-destinations.php:64
+#: page-destinations.php:65
 msgid "Une nouvelle destination chaque saison"
 msgstr ""
 
-#: front-page.php:36
-msgid "Voir les destinations"
+#: front-page.php:37
+msgid "Voir les carnets"
 msgstr ""
 
 #: template-parts/front-page/guides.php:75
@@ -677,7 +663,12 @@ msgstr ""
 msgid "Zone parente :"
 msgstr ""
 
-#: inc/carbon-fields/post-meta-seo-pages.php:52
+#: inc/carbon-fields/post-meta-seo-pages.php:32
+msgid ""
+"~155 caractères. Laisser vide : aucune meta description, Google choisit lui-"
+"même un extrait de la page."
+msgstr ""
+
 #: inc/carbon-fields/post-meta-seo.php:20
 msgid ""
 "~155 caractères. Laisser vide pour générer automatiquement à partir de "
@@ -701,7 +692,7 @@ msgid ""
 "site."
 msgstr ""
 
-#: inc/carbon-fields/post-meta-seo-pages.php:48
+#: inc/carbon-fields/post-meta-seo-pages.php:28
 msgid ""
 "~60 caractères. Laisser vide pour utiliser le titre de la page + nom du site."
 msgstr ""
@@ -715,6 +706,6 @@ msgstr ""
 msgid "À lire aussi"
 msgstr ""
 
-#: footer.php:85 template-parts/front-page/about-teaser.php:27
+#: footer.php:85 template-parts/front-page/about-teaser.php:33
 msgid "À propos"
 msgstr ""
