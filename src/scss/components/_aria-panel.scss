@@ -1,0 +1,32 @@
+@use '../abstracts' as abs;
+
+.aria-panel {
+    margin-bottom: abs.spacer(7);
+
+    &__header {
+        >div {
+            display: flex;
+            gap: abs.spacer(2);
+            align-items: baseline;
+        }
+
+        padding-bottom: abs.spacer(4);
+        border-bottom: 1px solid abs.$color-border;
+        margin-bottom: abs.spacer(4);
+    }
+
+    &__count {
+        font-family: abs.$font-family-label;
+        font-size: abs.$font-size-label-s;
+        color: abs.$color-text-body-light;
+        text-transform: uppercase;
+    }
+
+    &__link {
+        margin-left: auto;
+    }
+
+    .content-card__eyebrow {
+        color: abs.$color-secondary;
+    }
+}

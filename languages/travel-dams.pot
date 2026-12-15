@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Travel Dams\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 22:32+0000\n"
+"POT-Creation-Date: 2026-12-15 14:03+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -49,6 +49,26 @@ msgid_plural "%d guides"
 msgstr[0] ""
 msgstr[1] ""
 
+#: template-parts/destination/aria-panel.php:42
+msgid "%d pays"
+msgid_plural "%d pays"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/destination/aria-panel.php:78
+#, php-format
+msgid "%s CARNET"
+msgid_plural "%s CARNETS"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/destination/aria-panel.php:70
+#, php-format
+msgid "%s GUIDE"
+msgid_plural "%s GUIDES"
+msgstr[0] ""
+msgstr[1] ""
+
 #: inc/carbon-fields/term-meta-destination-country.php:26
 msgid ""
 "2 lettres minuscules, ex: th (Thaïlande), lk (Sri Lanka), am (Arménie). "
@@ -75,7 +95,7 @@ msgstr ""
 msgid "Ajouter une destination"
 msgstr ""
 
-#: category.php:67
+#: category.php:83
 msgid "Aucun article pour le moment."
 msgstr ""
 
@@ -107,7 +127,7 @@ msgstr ""
 msgid "Carnets de voyage"
 msgstr ""
 
-#: functions.php:633
+#: functions.php:648
 msgid "Chapeau (carnet)"
 msgstr ""
 
@@ -243,7 +263,7 @@ msgid ""
 "Ex: SlowTravel, Nature, Heritage — affichés en pastilles sur la page pays."
 msgstr ""
 
-#: page-destinations.php:14 taxonomy-destination.php:27
+#: old-page-destinations.php:14 taxonomy-destination.php:27
 msgid "Explorer le monde"
 msgstr ""
 
@@ -252,7 +272,7 @@ msgstr ""
 msgid "Explorer par destination"
 msgstr ""
 
-#: header.php:70
+#: header.php:51
 msgid "Fermer le menu"
 msgstr ""
 
@@ -358,7 +378,7 @@ msgstr ""
 msgid "Mentions légales"
 msgstr ""
 
-#: header.php:64
+#: header.php:45
 msgid "Menu"
 msgstr ""
 
@@ -404,11 +424,11 @@ msgstr ""
 msgid "Pages:"
 msgstr ""
 
-#: page-destinations.php:47
+#: old-page-destinations.php:47
 msgid "Par continent"
 msgstr ""
 
-#: page-destinations.php:48
+#: old-page-destinations.php:48
 msgid "Parcourir"
 msgstr ""
 
@@ -453,6 +473,10 @@ msgstr ""
 msgid "Pays"
 msgstr ""
 
+#: page-destinations.php:17
+msgid "pays"
+msgstr ""
+
 #: template-parts/front-page/destinations.php:41
 msgid "pays, de l'Arménie au Vietnam"
 msgstr ""
@@ -475,7 +499,7 @@ msgid ""
 "battus."
 msgstr ""
 
-#: category.php:58 functions.php:867
+#: category.php:74 functions.php:882
 msgid "Précédent"
 msgstr ""
 
@@ -487,11 +511,11 @@ msgstr ""
 msgid "Publier"
 msgstr ""
 
-#: page-destinations.php:66
+#: old-page-destinations.php:66
 msgid "Recevez un email dès qu'un nouveau pays ou carnet rejoint la carte."
 msgstr ""
 
-#: header.php:121
+#: header.php:102
 msgid "Rechercher"
 msgstr ""
 
@@ -499,7 +523,7 @@ msgstr ""
 msgid "Rechercher une destination"
 msgstr ""
 
-#: header.php:122
+#: header.php:103
 msgid "Rechercher..."
 msgstr ""
 
@@ -509,7 +533,7 @@ msgid ""
 "rencontres, les trajets de nuit, les détours imprévus."
 msgstr ""
 
-#: page-destinations.php:64 template-parts/sections/newsletter.php:18
+#: old-page-destinations.php:64 template-parts/sections/newsletter.php:18
 msgid "Rejoindre le cercle"
 msgstr ""
 
@@ -540,11 +564,11 @@ msgstr ""
 msgid "Sommaire"
 msgstr ""
 
-#: header.php:125
+#: header.php:106
 msgid "Subscribe"
 msgstr ""
 
-#: category.php:59 functions.php:868
+#: category.php:75 functions.php:883
 msgid "Suivant"
 msgstr ""
 
@@ -602,7 +626,7 @@ msgstr ""
 msgid "Toutes les destinations →"
 msgstr ""
 
-#: functions.php:625
+#: functions.php:640
 msgid "Travel Dam's"
 msgstr ""
 
@@ -622,12 +646,16 @@ msgstr ""
 msgid "Un commentaire sur &ldquo;%1$s&rdquo;"
 msgstr ""
 
-#: page-destinations.php:65
+#: old-page-destinations.php:65
 msgid "Une nouvelle destination chaque saison"
 msgstr ""
 
 #: front-page.php:37
 msgid "Voir les carnets"
+msgstr ""
+
+#: template-parts/destination/aria-panel.php:44
+msgid "Voir tous"
 msgstr ""
 
 #: template-parts/front-page/guides.php:75

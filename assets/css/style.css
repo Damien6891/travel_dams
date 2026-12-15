@@ -327,12 +327,12 @@ body.admin-bar .site-header {
 .entry-content {
   display: grid;
   margin-top: 80px;
-  grid-template-columns: [full-start] minmax(1rem, 1fr) [wide-start] minmax(0, calc((var(--wp--style--global--wide-size, 1140px) - var(--wp--style--global--content-size, 720px)) / 2)) [content-start] min(var(--wp--style--global--content-size, 720px), 100% - 2rem) [content-end] minmax(0, calc((var(--wp--style--global--wide-size, 1140px) - var(--wp--style--global--content-size, 720px)) / 2)) [wide-end] minmax(1rem, 1fr) [full-end];
+  grid-template-columns: [full-start] minmax(1rem, 1fr) [wide-start] minmax(0, calc((var(--wp--style--global--wide-size, 1140px) - var(--wp--style--global--content-size, 720px)) / 2 - 1.5rem)) [content-start] min(var(--wp--style--global--content-size, 720px), 100% - 2rem) [content-end] minmax(0, calc((var(--wp--style--global--wide-size, 1140px) - var(--wp--style--global--content-size, 720px)) / 2 - 1.5rem)) [wide-end] minmax(1rem, 1fr) [full-end];
 }
 @media (min-width: 992px) {
   .content-grid,
   .entry-content {
-    grid-template-columns: [full-start] minmax(1.5rem, 1fr) [wide-start] minmax(0, calc((var(--wp--style--global--wide-size, 1140px) - var(--wp--style--global--content-size, 720px)) / 2)) [content-start] min(var(--wp--style--global--content-size, 720px), 100% - 3rem) [content-end] minmax(0, calc((var(--wp--style--global--wide-size, 1140px) - var(--wp--style--global--content-size, 720px)) / 2)) [wide-end] minmax(1.5rem, 1fr) [full-end];
+    grid-template-columns: [full-start] minmax(1.5rem, 1fr) [wide-start] minmax(0, calc((var(--wp--style--global--wide-size, 1140px) - var(--wp--style--global--content-size, 720px)) / 2 - 1.5rem)) [content-start] min(var(--wp--style--global--content-size, 720px), 100% - 3rem) [content-end] minmax(0, calc((var(--wp--style--global--wide-size, 1140px) - var(--wp--style--global--content-size, 720px)) / 2 - 1.5rem)) [wide-end] minmax(1.5rem, 1fr) [full-end];
   }
 }
 .content-grid > *,
@@ -981,6 +981,13 @@ body.admin-bar .site-header {
   position: absolute;
   inset: 0;
   background: linear-gradient(0deg, rgba(28, 29, 30, 0.95) 0%, rgba(28, 29, 30, 0.75) 35%, rgba(28, 29, 30, 0) 70%);
+}
+.content-card--overlay .content-card__image {
+  aspect-ratio: 6/7;
+  -o-object-fit: cover;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
 }
 .content-card--overlay .content-card__body {
   left: 0;
@@ -2752,6 +2759,32 @@ html {
 .summary__date {
   font-size: 0.6875rem;
   color: #737873;
+}
+
+.aria-panel {
+  margin-bottom: 64px;
+}
+.aria-panel__header > div {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.aria-panel__header {
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(115, 120, 115, 0.3);
+  margin-bottom: 24px;
+}
+.aria-panel__count {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.6875rem;
+  color: #434843;
+  text-transform: uppercase;
+}
+.aria-panel__link {
+  margin-left: auto;
+}
+.aria-panel .content-card__eyebrow {
+  color: #f6b74d;
 }
 
 .page-template-page-destinations .destinations-overview {

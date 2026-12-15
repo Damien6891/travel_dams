@@ -108,6 +108,10 @@ function travel_dams_setup()
 
 	add_image_size('travel-dams-card', 400, 300, true); // true = recadrage forcé
 
+	add_image_size('travel-dams-tile', 480, 560, true);     // tuile
+	add_image_size('travel-dams-tile-2x', 960, 1120, true); // même ratio, pour les écrans haute densité
+	add_image_size('travel-dams-card-2x', 800, 600, true);  // pour donner un srcset aux cartes 400 × 300
+
 }
 add_action('after_setup_theme', 'travel_dams_setup');
 
@@ -594,7 +598,15 @@ add_filter('block_editor_settings_all', function ($settings) {
 	return $settings;
 });
 
-
+/**
+ * Filter for translations, no need fr_FR.mo
+ */
+add_filter('ngettext_travel-dams', function ($translation, $single, $plural, $number) {
+	if (!is_textdomain_loaded('travel-dams') && str_starts_with(determine_locale(), 'fr')) {
+		return $number > 1 ? $plural : $single;
+	}
+	return $translation;
+}, 10, 4);
 
 
 // add_action('admin_notices', function () {

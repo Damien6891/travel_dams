@@ -372,6 +372,21 @@ function td_get_countries($post = null): array
     ));
 }
 
+function td_get_countries_count(): int
+{
+
+    $terms = get_terms([
+        'taxonomy' => 'destination',
+        'hide_empty' => false,
+        'fields' => 'id=>parent'
+    ]);
+
+    $children = array_filter($terms);
+    $countries_count = count($children);
+
+    return $countries_count;
+}
+
 /**
  * Retourne le premier pays d'un post.
  */

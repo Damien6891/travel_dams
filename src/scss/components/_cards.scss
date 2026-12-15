@@ -265,6 +265,13 @@
       background: linear-gradient(0deg, rgba(28, 29, 30, 0.95) 0%, rgba(28, 29, 30, 0.75) 35%, rgba(28, 29, 30, 0) 70%);
     }
 
+    .content-card__image {
+      aspect-ratio: 6 / 7;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+
     .content-card__body {
       left: 0;
       right: 0;

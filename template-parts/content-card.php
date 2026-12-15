@@ -26,21 +26,34 @@ $showHighlighted        = $args['show_highlighted'] ??  false;
 // $title                  = carbon_get_post_meta(get_the_ID(), 'breadcrumb_title') ?: get_the_title();
 $title = null;
 $image = null;
-$pastilles = carbon_get_post_meta(get_the_ID(), 'td_pastilles');
+$pastilles = empty($args['term']) ? carbon_get_post_meta(get_the_ID(), 'td_pastilles') : array();
 $alt_image = $args['alt_image'] ?? null;
 $link = $args['link'] ?? get_the_permalink();
 
-$image_attrs = array('class' => 'content-card__image');
+if ($highlighted) {
+    $size = 'medium';
+    $classes[] = 'content-card--highlighted';
+} elseif ('overlay' === $variant) {
+    $size = 'travel-dams-tile';
+} else {
+    $size = 'travel-dams-card';
+}
+
+$image_attrs = array(
+    'class'     => 'content-card__image',
+    'sizes'     => '(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw',
+    'loading'   => 'lazy'
+);
 
 if ($alt_image) {
     $image_attrs['alt'] = $alt_image;
 }
 
 if (array_key_exists('image', $args)) {
-    $image_id = $args['image'] != 0 ? $args['image'] : null;
-    $image = $image_id ? wp_get_attachment_image($image_id, $highlighted ? 'medium' : 'travel-dams-card', false, $image_attrs) : null;
+    $image_id = $args['image'] ? (int) $args['image'] : 0;
+    $image = $image_id ? wp_get_attachment_image($image_id, $size, false, $image_attrs) : null;
 } else {
-    $image = has_post_thumbnail() ? get_the_post_thumbnail(get_the_ID(), $highlighted ? 'medium' : 'travel-dams-card', array('class' => 'content-card__image')) : null;
+    $image = has_post_thumbnail() ? get_the_post_thumbnail(get_the_ID(), $size, $image_attrs) : null;
 }
 
 if (array_key_exists('title', $args)) {
@@ -57,9 +70,11 @@ if ($feature) {
     $classes[] = 'content-card--feature';
 }
 
-if ($highlighted) {
-    $classes[] = 'content-card--highlighted';
-}
+
+
+$image_attrs = array(
+    'class' => 'content-card__image',
+);
 
 ?>
 

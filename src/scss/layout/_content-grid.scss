@@ -20,7 +20,8 @@ $content-size: var(--wp--style--global--content-size, #{v.$content-width-narrow}
 $wide-size: var(--wp--style--global--wide-size, #{v.$content-width-wide});
 
 // // Écart entre wide et content, calculé au runtime en CSS (pas à la compilation)
-$wide-gap: calc((#{$wide-size} - #{$content-size}) / 2);
+// $wide-gap: calc((#{$wide-size} - #{$content-size}) / 2);
+$wide-gap: calc(calc((#{$wide-size} - #{$content-size}) / 2) - v.$container-padding-x-lg);
 
 // // Génère les colonnes de la grille pour une valeur de gouttière donnée
 @mixin content-grid-columns($gutter) {
