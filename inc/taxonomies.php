@@ -31,7 +31,8 @@ function travel_dams_register_taxonomies()
         'rewrite'           => array(
             'slug'         => 'destinations',
             'with_front'   => false,
-            'hierarchical' => true, // permet des URLs du type /destinations/europe/georgie/
+            'hierarchical' => false,
+            // 'hierarchical' => true, // permet des URLs du type /destinations/europe/georgie/
         ),
     );
 

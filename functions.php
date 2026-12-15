@@ -538,6 +538,7 @@ require get_template_directory() . '/inc/seo-json-ld-post.php';
 require get_template_directory() . '/inc/seo-robot.php';
 require get_template_directory() . '/inc/seo-json-ld-site.php';
 require_once get_template_directory() . '/inc/seo-canonical.php';
+require get_template_directory() . '/inc/seo-redirects.php';
 
 
 /**
