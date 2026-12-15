@@ -31,6 +31,8 @@ if (! empty($carnets_term_ids)) {
             ->set_width(50),
         Field::make('date', 'trip_end_date', __('Date de fin', 'travel-dams'))
             ->set_width(50),
-        Field::make('image', 'hero_image', __('Image de couverture'))
+        Field::make('image', 'hero_image', __('Image de couverture')),
+        Field::make('text', 'card_image_alt', 'Texte alternatif card image')
+            ->set_help_text('Les carnets utilise l\'image "thumbnail" pour les cartes')
     ));
 }
