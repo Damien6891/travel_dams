@@ -64,7 +64,8 @@ if (! $query->have_posts()) {
                     'excerpt' => has_excerpt() ? get_the_excerpt() : false,
                     'eyebrow' => get_the_category()[0]->name,
                     'badge_label' => $highlighted ? __('À la une', 'travel-dams') : null,
-                    'badge_style' => 'secondary'
+                    'badge_style' => 'secondary',
+                    'alt_image' => carbon_get_post_meta(get_the_ID(), 'cover_alt') ?? null
                 )
             );
             ?>
