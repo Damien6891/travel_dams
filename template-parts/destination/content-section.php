@@ -75,7 +75,8 @@ $index = 0;
                     ),
                     'excerpt' => get_the_excerpt(),
                     'show_category_badge' => false,
-                    'show_destination_badge' => false
+                    'show_destination_badge' => false,
+                    'alt_image' => carbon_get_post_meta(get_the_ID(), 'card_image_alt') ?? null
                 )) ?>
             <?php endwhile; ?>
         </div>
