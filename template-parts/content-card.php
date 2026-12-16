@@ -30,6 +30,8 @@ $pastilles = empty($args['term']) ? carbon_get_post_meta(get_the_ID(), 'td_pasti
 $alt_image = $args['alt_image'] ?? null;
 $link = $args['link'] ?? get_the_permalink();
 
+$classes = array('content-card', 'content-card--' . $variant);
+
 if ($highlighted) {
     $size = 'medium';
     $classes[] = 'content-card--highlighted';
@@ -65,7 +67,6 @@ if (array_key_exists('title', $args)) {
 // $categories   = get_the_category();
 // $destinations = get_the_terms(get_the_ID(), 'destination');
 
-$classes = array('content-card', 'content-card--' . $variant);
 if ($feature) {
     $classes[] = 'content-card--feature';
 }

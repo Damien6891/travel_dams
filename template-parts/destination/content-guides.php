@@ -60,6 +60,7 @@ if (! $query->have_posts()) {
                     'variant' => 'background',
                     'show_category_badge' => false,
                     'highlighted' => $highlighted,
+                    'showHighlighted' => true,
                     // 'title' => !empty(carbon_get_post_meta(get_the_ID(), 'breadcrumb_title')) ? carbon_get_post_meta(get_the_ID(), 'breadcrumb_title') : null,
                     'excerpt' => has_excerpt() ? get_the_excerpt() : false,
                     'eyebrow' => get_the_category()[0]->name,
