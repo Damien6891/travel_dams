@@ -8,6 +8,14 @@
   }
 }
 
+.destination-archive {
+  &--zone {
+    .section-header {
+      margin-top: abs.spacer(7);
+    }
+  }
+}
+
 .destination-archive__description {
   color: abs.$color-text-body;
   line-height: abs.$line-height-base;
@@ -16,6 +24,8 @@
     margin-bottom: 0;
   }
 }
+
+
 
 .destination-section {
   margin-block: abs.spacer(7);
@@ -35,10 +45,10 @@
 }
 
 .countries-grid {
-  display: grid;
-  gap: abs.spacer(4);
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  margin-block: abs.spacer(6);
+  // display: grid;
+  // gap: abs.spacer(4);
+  // grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  // margin-block: abs.spacer(6);
 
   // Bascule "vue en liste" — pilotée par src/js/destination-archive.js
   &[data-view='list'] {
@@ -73,6 +83,10 @@
         color: abs.$color-text;
       }
     }
+  }
+
+  .content-card__eyebrow {
+    color: abs.$color-secondary;
   }
 }
 

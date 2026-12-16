@@ -14,15 +14,15 @@ use Carbon_Fields\Field;
 /** @disregard P1013 */
 Container::make('term_meta', __('SEO', 'travel-dams'))
     ->where('term_taxonomy', '=', 'destination')
-    ->where('term', 'CUSTOM', function ($term_id) {
-        $term = get_term($term_id, 'destination');
+    // ->where('term', 'CUSTOM', function ($term_id) {
+    //     $term = get_term($term_id, 'destination');
 
-        if (!$term || is_wp_error($term)) {
-            return false;
-        }
+    //     if (!$term || is_wp_error($term)) {
+    //         return false;
+    //     }
 
-        return count(get_ancestors($term->term_id, $term->taxonomy, 'taxonomy')) === 1;
-    })
+    //     return count(get_ancestors($term->term_id, $term->taxonomy, 'taxonomy')) === 1;
+    // })
     ->add_fields(array(
         Field::make('text', 'seo_title', __('Titre SEO', 'travel-dams'))
             ->set_help_text(__('~60 caractères. Laisser vide pour utiliser le nom du pays + nom du site.', 'travel-dams'))

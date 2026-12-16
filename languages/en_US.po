@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Travel Dams\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-07-15 12:04+0000\n"
-"PO-Revision-Date: 2026-12-15 14:08+0000\n"
+"PO-Revision-Date: 2026-12-16 13:42+0000\n"
 "Last-Translator: Damien Hantzer\n"
 "Language-Team: English (United States)\n"
 "Language: en_US\n"
@@ -17,7 +17,6 @@ msgstr ""
 
 #. 1: carnets, 2: guides
 #: template-parts/destination/continent-panel.php:70
-#: template-parts/destination/countries-grid.php:62
 #, php-format
 msgid "%1$d CARNETS · %2$d GUIDES"
 msgstr "%1$d TRAVEL JOURNALS · %2$d GUIDES"
@@ -48,7 +47,7 @@ msgid_plural "%d guides"
 msgstr[0] "guide"
 msgstr[1] "guides"
 
-#: template-parts/destination/aria-panel.php:42
+#: template-parts/destination/aria-panel.php:39
 #| msgid "%s pays"
 #| msgid_plural "%s pays"
 msgid "%d pays"
@@ -56,14 +55,16 @@ msgid_plural "%d pays"
 msgstr[0] "%d country"
 msgstr[1] "%d countries"
 
-#: template-parts/destination/aria-panel.php:78
+#: template-parts/destination/aria-panel.php:75
+#: template-parts/destination/countries-grid.php:70
 #, php-format
 msgid "%s CARNET"
 msgid_plural "%s CARNETS"
 msgstr[0] "%s JOURNAL"
 msgstr[1] "%s JOURNALS"
 
-#: template-parts/destination/aria-panel.php:70
+#: template-parts/destination/aria-panel.php:67
+#: template-parts/destination/countries-grid.php:62
 #, php-format
 msgid "%s GUIDE"
 msgid_plural "%s GUIDES"
@@ -100,7 +101,7 @@ msgstr "Show destinations"
 msgid "Ajouter une destination"
 msgstr "Add destination"
 
-#: category.php:83
+#: category.php:84
 msgid "Aucun article pour le moment."
 msgstr "No articles yet."
 
@@ -132,9 +133,17 @@ msgstr "Travel journal · %s"
 msgid "Carnets de voyage"
 msgstr "Travel journals"
 
-#: functions.php:648
+#: functions.php:649
 msgid "Chapeau (carnet)"
 msgstr "Intro paragraph (journal entry)"
+
+#: template-parts/destination/countries-grid.php:31
+msgid ""
+"Choisissez un pays : mes carnets de voyage, recopiés des notes prises sur la "
+"route, et mes guides testés sur place."
+msgstr ""
+"Pick a country: my travel journals, copied from notes taken on the road, and "
+"my guides, tested on the ground."
 
 #: inc/carbon-fields/term-meta-destination-country.php:25
 msgid "Code pays (ISO 3166-1 alpha-2)"
@@ -510,7 +519,7 @@ msgid ""
 "battus."
 msgstr "Promise: we hate spam as much as you hate overtouristed trails."
 
-#: category.php:74 functions.php:882
+#: category.php:75 functions.php:883
 msgid "Précédent"
 msgstr "Previous"
 
@@ -581,13 +590,9 @@ msgstr "Table of contents"
 msgid "Subscribe"
 msgstr "Subscribe"
 
-#: category.php:75 functions.php:883
+#: category.php:76 functions.php:884
 msgid "Suivant"
 msgstr "Next"
-
-#: template-parts/destination/countries-grid.php:31
-msgid "Sélectionnez votre prochaine aventure parmi nos guides experts."
-msgstr "Pick your next adventure from our expert guides."
 
 #: inc/carbon-fields/term-meta-destination-country.php:32
 msgid "Tags (séparés par une virgule)"
@@ -641,7 +646,7 @@ msgstr "All destinations"
 msgid "Toutes les destinations →"
 msgstr "All destinations →"
 
-#: functions.php:640
+#: functions.php:641
 msgid "Travel Dam's"
 msgstr "Travel Dam's"
 
@@ -671,7 +676,7 @@ msgstr "A new destination every season"
 msgid "Voir les carnets"
 msgstr "Read the journals"
 
-#: template-parts/destination/aria-panel.php:44
+#: template-parts/destination/aria-panel.php:41
 msgid "Voir tous"
 msgstr ""
 
@@ -744,7 +749,7 @@ msgid ""
 msgstr ""
 
 #: inc/carbon-fields/post-meta-guides.php:26
-#: template-parts/destination/content-guides.php:66
+#: template-parts/destination/content-guides.php:67
 msgid "À la une"
 msgstr "Featured"
 

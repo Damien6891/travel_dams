@@ -13,19 +13,29 @@ $image_id = carbon_get_term_meta($current_term->term_id, 'hero_image');
 $image_position = carbon_get_term_meta($current_term->term_id, 'hero_image_position');
 $long_description = carbon_get_term_meta($current_term->term_id, 'country_description');
 $country_map = null;
+$eyebrow = null;
 // $country_code = carbon_get_term_meta($destination_term->term_id, 'country_code');
 if (!$is_zone) {
     $country_map = get_template_directory() . '/assets/maps/' . carbon_get_term_meta($current_term->term_id, 'country_code') . '.svg';
 }
+
+if ($is_zone) {
+    $nb = count(get_term_children($current_term->term_id, 'destination'));
+    $eyebrow = sprintf(_n('%d pays', '%d pays', $nb, 'travel-dams'), $nb);
+} else {
+    $eyebrow = 'Destination ' . get_term($current_term->parent)->name;
+}
 ?>
 
-<main id="primary" class="site-main destination-archive">
+<main id="primary" class="site-main destination-archive <?= $is_zone ? 'destination-archive--zone' : '' ?>">
 
     <?php
     get_template_part('template-parts/hero', null, array(
         'context'  => $is_zone ? 'zone' : 'destination',
-        'eyebrow'  => $is_zone ? __('Explorer le monde', 'travel-dams') : 'Destination ' . get_term($current_term->parent)->name,
-        'title'    => $current_term->name,
+        // 'eyebrow'  => $is_zone ? __('Explorer le monde', 'travel-dams') : 'Destination ' . get_term($current_term->parent)->name,
+        'eyebrow'  => $eyebrow,
+        // 'title'    => $current_term->name,
+        'title'    => single_term_title('', false),
         'subtitle' => $current_term->description,
         'image_id' => $image_id ? absint($image_id) : 0,
         'image_alt' => travel_dams_get_hero_alt(),
@@ -38,13 +48,13 @@ if (!$is_zone) {
         <?php travel_dams_the_breadcrumb() ?>
     </div>
 
-    <?php if ($is_zone && ! empty($current_term->description)) : ?>
+    <!-- <?php if ($is_zone && ! empty($current_term->description)) : ?>
         <div class="container container--narrow">
             <div class="destination-archive__description">
                 <?php echo wp_kses_post(wpautop($current_term->description)); ?>
             </div>
         </div>
-    <?php endif; ?>
+    <?php endif; ?> -->
 
     <div class="container container--wide">
 

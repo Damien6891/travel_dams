@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Travel Dams\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 14:03+0000\n"
+"POT-Creation-Date: 2026-12-16 13:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -18,7 +18,6 @@ msgstr ""
 
 #. 1: carnets, 2: guides
 #: template-parts/destination/continent-panel.php:70
-#: template-parts/destination/countries-grid.php:62
 #, php-format
 msgid "%1$d CARNETS · %2$d GUIDES"
 msgstr ""
@@ -49,20 +48,22 @@ msgid_plural "%d guides"
 msgstr[0] ""
 msgstr[1] ""
 
-#: template-parts/destination/aria-panel.php:42
+#: template-parts/destination/aria-panel.php:39
 msgid "%d pays"
 msgid_plural "%d pays"
 msgstr[0] ""
 msgstr[1] ""
 
-#: template-parts/destination/aria-panel.php:78
+#: template-parts/destination/aria-panel.php:75
+#: template-parts/destination/countries-grid.php:70
 #, php-format
 msgid "%s CARNET"
 msgid_plural "%s CARNETS"
 msgstr[0] ""
 msgstr[1] ""
 
-#: template-parts/destination/aria-panel.php:70
+#: template-parts/destination/aria-panel.php:67
+#: template-parts/destination/countries-grid.php:62
 #, php-format
 msgid "%s GUIDE"
 msgid_plural "%s GUIDES"
@@ -95,7 +96,7 @@ msgstr ""
 msgid "Ajouter une destination"
 msgstr ""
 
-#: category.php:83
+#: category.php:84
 msgid "Aucun article pour le moment."
 msgstr ""
 
@@ -127,8 +128,14 @@ msgstr ""
 msgid "Carnets de voyage"
 msgstr ""
 
-#: functions.php:648
+#: functions.php:649
 msgid "Chapeau (carnet)"
+msgstr ""
+
+#: template-parts/destination/countries-grid.php:31
+msgid ""
+"Choisissez un pays : mes carnets de voyage, recopiés des notes prises sur la "
+"route, et mes guides testés sur place."
 msgstr ""
 
 #: inc/carbon-fields/term-meta-destination-country.php:25
@@ -499,7 +506,7 @@ msgid ""
 "battus."
 msgstr ""
 
-#: category.php:74 functions.php:882
+#: category.php:75 functions.php:883
 msgid "Précédent"
 msgstr ""
 
@@ -568,12 +575,8 @@ msgstr ""
 msgid "Subscribe"
 msgstr ""
 
-#: category.php:75 functions.php:883
+#: category.php:76 functions.php:884
 msgid "Suivant"
-msgstr ""
-
-#: template-parts/destination/countries-grid.php:31
-msgid "Sélectionnez votre prochaine aventure parmi nos guides experts."
 msgstr ""
 
 #: inc/carbon-fields/term-meta-destination-country.php:32
@@ -626,7 +629,7 @@ msgstr ""
 msgid "Toutes les destinations →"
 msgstr ""
 
-#: functions.php:640
+#: functions.php:641
 msgid "Travel Dam's"
 msgstr ""
 
@@ -654,7 +657,7 @@ msgstr ""
 msgid "Voir les carnets"
 msgstr ""
 
-#: template-parts/destination/aria-panel.php:44
+#: template-parts/destination/aria-panel.php:41
 msgid "Voir tous"
 msgstr ""
 
@@ -726,7 +729,7 @@ msgid ""
 msgstr ""
 
 #: inc/carbon-fields/post-meta-guides.php:26
-#: template-parts/destination/content-guides.php:66
+#: template-parts/destination/content-guides.php:67
 msgid "À la une"
 msgstr ""
 

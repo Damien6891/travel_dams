@@ -2796,6 +2796,10 @@ html {
   margin-bottom: 12px;
 }
 
+.destination-archive--zone .section-header {
+  margin-top: 64px;
+}
+
 .destination-archive__description {
   color: #2B2B2B;
   line-height: 1.6;
