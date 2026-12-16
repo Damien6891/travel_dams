@@ -2318,6 +2318,9 @@ html {
   line-height: 1.6;
   margin: 0;
 }
+.latest-articles .content-card__eyebrow {
+  text-transform: uppercase;
+}
 
 .carnet-share {
   max-width: var(--wp--style--global--content-size, 720px);
@@ -2818,12 +2821,6 @@ html {
   border-bottom: 1px solid rgba(115, 120, 115, 0.3);
 }
 
-.countries-grid {
-  display: grid;
-  gap: 24px;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  margin-block: 48px;
-}
 .countries-grid[data-view=list] {
   grid-template-columns: 1fr;
 }
@@ -2851,6 +2848,9 @@ html {
 .countries-grid[data-view=list] .country-card .country-card__name {
   font-size: 1.1875rem;
   color: #1c1d1e;
+}
+.countries-grid .content-card__eyebrow {
+  color: #f6b74d;
 }
 
 .view-toggle {

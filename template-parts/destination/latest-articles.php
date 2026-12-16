@@ -52,7 +52,7 @@ if (! $query->have_posts()) {
                 'template-parts/content-card',
                 null,
                 array(
-                    'eyebrow' => strtoupper(td_get_countries(get_the_ID())[0]->name),
+                    'eyebrow' => td_get_countries(get_the_ID())[0]->name,
                     'badge_label' => get_the_category(get_the_ID())[0]->name ?? null,
                     'alt_image' => $alt_image,
                     'footer' => esc_html(get_the_date())

@@ -38,4 +38,10 @@
     line-height: abs.$line-height-base;
     margin: 0;
   }
+
+  .content-card {
+    &__eyebrow {
+      text-transform: uppercase;
+    }
+  }
 }
