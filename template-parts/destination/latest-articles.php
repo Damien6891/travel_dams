@@ -33,19 +33,34 @@ if (! $query->have_posts()) {
 <section class="latest-articles">
     <div class="section-header">
         <h2 class="section-title"><?php echo esc_html($title); ?></h2>
-        <a href="<?php echo esc_url(get_term_link($zone)); ?>" class="section-link"><?php esc_html_e('Tout voir →', 'travel-dams'); ?></a>
+        <!-- <a href="<?php echo esc_url(get_term_link($zone)); ?>" class="section-link"><?php esc_html_e('Tout voir →', 'travel-dams'); ?></a> -->
     </div>
 
     <div class="latest-articles__grid">
         <?php while ($query->have_posts()) : $query->the_post(); ?>
-            <article class="latest-articles__item">
-                <?php if (has_post_thumbnail()) : ?>
-                    <a href="<?php the_permalink(); ?>"><?php the_post_thumbnail('travel-dams-card', array('class' => 'latest-articles__image')); ?></a>
-                <?php endif; ?>
-                <span class="latest-articles__eyebrow eyebrow badge badge--eyebrow-light"><?php echo esc_html(get_the_date()); ?></span>
-                <h3 class="latest-articles__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-                <p class="latest-articles__excerpt"><?php echo esc_html(wp_trim_words(get_the_excerpt(), 20)); ?></p>
-            </article>
+
+            <?php
+            $alt_image = null;
+
+            if (!td_in_category(TD_SLUG_CARNETS, get_the_ID())) {
+                $alt_image = carbon_get_post_meta(get_the_ID(), 'cover_alt');
+            } else {
+                $alt_image = carbon_get_post_meta(get_the_ID(), 'card_image_alt') ?? null;
+            }
+
+            get_template_part(
+                'template-parts/content-card',
+                null,
+                array(
+                    'eyebrow' => strtoupper(td_get_countries(get_the_ID())[0]->name),
+                    'badge_label' => get_the_category(get_the_ID())[0]->name ?? null,
+                    'alt_image' => $alt_image,
+                    'footer' => esc_html(get_the_date())
+                    // 'excerpt' => has_excerpt($post->ID) ? get_the_excerpt($post->ID) : null
+                )
+            );
+            ?>
+
         <?php endwhile; ?>
     </div>
 </section>
