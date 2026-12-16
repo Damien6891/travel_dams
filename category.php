@@ -62,7 +62,8 @@ $image_id = carbon_get_term_meta($current_category->term_id, 'category_cover_ima
                             'variant' => 'background',
                             'excerpt' => has_excerpt() ? get_the_excerpt() : false,
                             'footer' => td_format_date_range(carbon_get_post_meta(get_the_ID(), 'trip_start_date'), carbon_get_post_meta(get_the_ID(), 'trip_end_date')),
-                            'badge_label' => td_get_badge_label(get_the_ID())
+                            'badge_label' => td_get_badge_label(get_the_ID()),
+                            'alt_image' => carbon_get_post_meta(get_the_ID(), 'card_image_alt') ?? null
                         ));
                     endwhile;
                     ?>
