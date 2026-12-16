@@ -91,7 +91,8 @@ if ($guide_ids) {
                         'show_destination_badge' => true,
                         'badge_label' => td_get_badge_label(get_the_ID()),
                         'excerpt' => has_excerpt() ? get_the_excerpt() : false,
-                        'eyebrow' => strtoupper(get_the_category()[0]->name)
+                        'eyebrow' => strtoupper(get_the_category()[0]->name),
+                        'alt_image' => carbon_get_post_meta(get_the_ID(), 'cover_alt') ?? null
                     ]);
 
                 endwhile; ?>
