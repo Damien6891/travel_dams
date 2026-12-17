@@ -31,12 +31,13 @@ get_header();
     <?php endwhile; ?>
 
     <?php
-    $zones = get_terms([
-        'taxonomy'   => 'destination',
-        'parent'     => 0,
-        'hide_empty' => true,
-        'orderby'    => 'name',
-    ]);
+    $zones = td_get_regions();
+    // $zones = get_terms([
+    //     'taxonomy'   => 'destination',
+    //     'parent'     => 0,
+    //     'hide_empty' => true,
+    //     'orderby'    => 'name',
+    // ]);
     ?>
 
     <section class="destinations-overview">

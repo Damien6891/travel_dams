@@ -57,15 +57,16 @@
 				<p class="footer-destinations__title"><?php esc_html_e('Destinations', 'travel-dams'); ?></p>
 				<ul class="footer-destinations__list">
 					<?php
-					$zones = get_terms(array(
-						'taxonomy'   => 'destination',
-						'parent'     => 0,
-						// 'lang'       => '',
-						'number'     => 8,
-						'orderby'    => 'count',
-						'order'      => 'DESC',
-						'hide_empty' => true,
-					));
+					$zones = td_get_regions();
+					// $zones = get_terms(array(
+					// 	'taxonomy'   => 'destination',
+					// 	'parent'     => 0,
+					// 	// 'lang'       => '',
+					// 	'number'     => 8,
+					// 	'orderby'    => 'count',
+					// 	'order'      => 'DESC',
+					// 	'hide_empty' => true,
+					// ));
 
 					if (! is_wp_error($zones)) :
 						foreach ($zones as $zone) :
