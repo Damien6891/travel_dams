@@ -65,7 +65,7 @@ if ($is_zone) {
             <?php get_template_part('template-parts/destination/latest-articles', null, array(
                 'zone'  => $current_term,
                 /* translators: %s: nom de la zone */
-                'title' => sprintf(__('Derniers articles en %s', 'travel-dams'), $current_term->name),
+                // 'title' => sprintf(__('Derniers articles en %s', 'travel-dams'), $current_term->name),
             )); ?>
 
         <?php else : ?>
