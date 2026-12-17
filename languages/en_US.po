@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Travel Dams\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-07-15 12:04+0000\n"
-"PO-Revision-Date: 2026-12-16 13:42+0000\n"
+"PO-Revision-Date: 2026-12-17 10:56+0000\n"
 "Last-Translator: Damien Hantzer\n"
 "Language-Team: English (United States)\n"
 "Language: en_US\n"
@@ -41,35 +41,30 @@ msgstr "%1$s – %2$s"
 msgid "%1$s – %2$s · %3$s"
 msgstr "%1$s – %2$s · %3$s"
 
+#: template-parts/destination/aria-panel.php:75
+#: template-parts/destination/countries-grid.php:70
+#, fuzzy
+msgid "%d carnet"
+msgid_plural "%d carnets"
+msgstr[0] "%d journal"
+msgstr[1] "%d journals"
+
+#: template-parts/destination/aria-panel.php:67
+#: template-parts/destination/countries-grid.php:62
 #: template-parts/destination/guides-list.php:42
+#, fuzzy
 msgid "%d guide"
 msgid_plural "%d guides"
-msgstr[0] "guide"
-msgstr[1] "guides"
+msgstr[0] "%d guide"
+msgstr[1] "%d guides"
 
-#: template-parts/destination/aria-panel.php:39
+#: taxonomy-destination.php:24 template-parts/destination/aria-panel.php:39
 #| msgid "%s pays"
 #| msgid_plural "%s pays"
 msgid "%d pays"
 msgid_plural "%d pays"
 msgstr[0] "%d country"
 msgstr[1] "%d countries"
-
-#: template-parts/destination/aria-panel.php:75
-#: template-parts/destination/countries-grid.php:70
-#, php-format
-msgid "%s CARNET"
-msgid_plural "%s CARNETS"
-msgstr[0] "%s JOURNAL"
-msgstr[1] "%s JOURNALS"
-
-#: template-parts/destination/aria-panel.php:67
-#: template-parts/destination/countries-grid.php:62
-#, php-format
-msgid "%s GUIDE"
-msgid_plural "%s GUIDES"
-msgstr[0] "%s GUIDE"
-msgstr[1] "%s GUIDES"
 
 #: inc/carbon-fields/term-meta-destination-country.php:26
 msgid ""
@@ -128,7 +123,7 @@ msgstr "Travel journal"
 msgid "Carnet de voyage · %s"
 msgstr "Travel journal · %s"
 
-#: footer.php:12 taxonomy-destination.php:102
+#: footer.php:12 taxonomy-destination.php:112
 #: template-parts/front-page/carnets.php:29
 msgid "Carnets de voyage"
 msgstr "Travel journals"
@@ -195,12 +190,6 @@ msgstr "Trip dates"
 #: template-parts/destination/latest-articles.php:12
 msgid "Derniers articles"
 msgstr "Latest articles"
-
-#. %s: nom de la zone
-#: taxonomy-destination.php:58
-#, php-format
-msgid "Derniers articles en %s"
-msgstr "Latest articles in %s"
 
 #: template-parts/front-page/destinations.php:43
 #: template-parts/front-page/favorites.php:25
@@ -279,7 +268,7 @@ msgid ""
 "Ex: SlowTravel, Nature, Heritage — affichés en pastilles sur la page pays."
 msgstr "E.g. SlowTravel, Nature, Heritage — shown as tags on the country page."
 
-#: old-page-destinations.php:14 taxonomy-destination.php:27
+#: old-page-destinations.php:14
 msgid "Explorer le monde"
 msgstr "Explore the world"
 
@@ -296,7 +285,7 @@ msgstr "Close menu"
 msgid "Fil d'Ariane"
 msgstr "Breadcrumb"
 
-#: taxonomy-destination.php:90
+#: taxonomy-destination.php:100
 msgid "Guides "
 msgstr "Guides"
 

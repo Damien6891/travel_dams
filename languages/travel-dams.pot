@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Travel Dams\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 13:41+0000\n"
+"POT-Creation-Date: 2026-12-17 10:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -42,31 +42,24 @@ msgstr ""
 msgid "%1$s – %2$s · %3$s"
 msgstr ""
 
+#: template-parts/destination/aria-panel.php:75
+#: template-parts/destination/countries-grid.php:70
+msgid "%d carnet"
+msgid_plural "%d carnets"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/destination/aria-panel.php:67
+#: template-parts/destination/countries-grid.php:62
 #: template-parts/destination/guides-list.php:42
 msgid "%d guide"
 msgid_plural "%d guides"
 msgstr[0] ""
 msgstr[1] ""
 
-#: template-parts/destination/aria-panel.php:39
+#: taxonomy-destination.php:24 template-parts/destination/aria-panel.php:39
 msgid "%d pays"
 msgid_plural "%d pays"
-msgstr[0] ""
-msgstr[1] ""
-
-#: template-parts/destination/aria-panel.php:75
-#: template-parts/destination/countries-grid.php:70
-#, php-format
-msgid "%s CARNET"
-msgid_plural "%s CARNETS"
-msgstr[0] ""
-msgstr[1] ""
-
-#: template-parts/destination/aria-panel.php:67
-#: template-parts/destination/countries-grid.php:62
-#, php-format
-msgid "%s GUIDE"
-msgid_plural "%s GUIDES"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -123,7 +116,7 @@ msgstr ""
 msgid "Carnet de voyage · %s"
 msgstr ""
 
-#: footer.php:12 taxonomy-destination.php:102
+#: footer.php:12 taxonomy-destination.php:112
 #: template-parts/front-page/carnets.php:29
 msgid "Carnets de voyage"
 msgstr ""
@@ -187,12 +180,6 @@ msgstr ""
 
 #: template-parts/destination/latest-articles.php:12
 msgid "Derniers articles"
-msgstr ""
-
-#. %s: nom de la zone
-#: taxonomy-destination.php:58
-#, php-format
-msgid "Derniers articles en %s"
 msgstr ""
 
 #: template-parts/front-page/destinations.php:43
@@ -270,7 +257,7 @@ msgid ""
 "Ex: SlowTravel, Nature, Heritage — affichés en pastilles sur la page pays."
 msgstr ""
 
-#: old-page-destinations.php:14 taxonomy-destination.php:27
+#: old-page-destinations.php:14
 msgid "Explorer le monde"
 msgstr ""
 
@@ -287,7 +274,7 @@ msgstr ""
 msgid "Fil d'Ariane"
 msgstr ""
 
-#: taxonomy-destination.php:90
+#: taxonomy-destination.php:100
 msgid "Guides "
 msgstr ""
 

@@ -64,7 +64,7 @@ $countries_count = count($countries);
             $eyebrow = '';
 
             if ($total_country_guides > 0) {
-                $eyebrow .= sprintf(_n('%s GUIDE', '%s GUIDES', $total_country_guides, 'travel-dams'), $total_country_guides);
+                $eyebrow .= sprintf(_n('%d guide', '%d guides', $total_country_guides, 'travel-dams'), $total_country_guides);
             }
 
             if ($total_country_guides > 0 && $carnets > 0) {
@@ -72,7 +72,7 @@ $countries_count = count($countries);
             }
 
             if ($carnets > 0) {
-                $eyebrow .= sprintf(_n('%s CARNET', '%s CARNETS', $carnets, 'travel-dams'), $carnets);
+                $eyebrow .= sprintf(_n('%d carnet', '%d carnets', $carnets, 'travel-dams'), $carnets);
             }
 
             get_template_part('template-parts/content-card', null, [

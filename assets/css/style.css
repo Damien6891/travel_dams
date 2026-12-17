@@ -2788,6 +2788,7 @@ html {
 }
 .aria-panel .content-card__eyebrow {
   color: #f6b74d;
+  text-transform: uppercase;
 }
 
 .page-template-page-destinations .destinations-overview {
@@ -2855,6 +2856,7 @@ html {
 }
 .countries-grid .content-card__eyebrow {
   color: #f6b74d;
+  text-transform: uppercase;
 }
 
 .view-toggle {
